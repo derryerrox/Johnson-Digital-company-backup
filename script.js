@@ -13,8 +13,10 @@
         throw new Error("The site URL must be an HTTPS URL without a query or fragment.");
       }
       if (!siteUrl.pathname.endsWith("/")) siteUrl.pathname += "/";
-      document.querySelector('link[rel="canonical"]').href = siteUrl.href;
-      document.querySelector('meta[property="og:url"]').content = siteUrl.href;
+      const canonical = document.querySelector('link[rel="canonical"]');
+      const page = new URL(canonical.href).pathname.split("/").pop();
+      canonical.href = new URL(page, siteUrl).href;
+      document.querySelector('meta[property="og:url"]').content = canonical.href;
       document.querySelector('meta[property="og:image"]').content = new URL("assets/brand-board.png", siteUrl).href;
       document.querySelector('meta[name="twitter:image"]').content = new URL("assets/brand-board.png", siteUrl).href;
     } catch (error) {
@@ -40,20 +42,20 @@
   });
 
   const emailLink = document.querySelector(".contact-email");
-  if (config.contactEmail) {
+  if (emailLink && config.contactEmail) {
     emailLink.href = `mailto:${config.contactEmail}`;
     emailLink.textContent = config.contactEmail;
   }
 
   const phoneLink = document.querySelector(".contact-phone");
-  if (config.telephoneNumber) {
+  if (phoneLink && config.telephoneNumber) {
     const phone = config.telephoneNumber.replace(/[^\d+]/g, "");
     phoneLink.href = `tel:${phone}`;
     phoneLink.textContent = config.telephoneNumber;
   }
 
   const whatsappLink = document.querySelector(".contact-whatsapp");
-  if (config.whatsappNumber) {
+  if (whatsappLink && config.whatsappNumber) {
     const number = config.whatsappNumber.replace(/\D/g, "");
     if (number) {
       whatsappLink.href = `https://wa.me/${number}`;
@@ -109,12 +111,17 @@
     const observer = new IntersectionObserver((entries, currentObserver) => {
       entries.forEach((entry) => {
         if (entry.isIntersecting) {
-          entry.target.classList.add("is-visible");
+          entry.target.classList.remove("is-pending");
           currentObserver.unobserve(entry.target);
         }
       });
-    }, { threshold: 0.12 });
-    revealItems.forEach((item) => observer.observe(item));
+    }, { threshold: 0 });
+    revealItems.forEach((item) => {
+      if (item.getBoundingClientRect().top >= window.innerHeight) {
+        item.classList.add("is-pending");
+        observer.observe(item);
+      }
+    });
   } else {
     revealItems.forEach((item) => item.classList.add("is-visible"));
   }
