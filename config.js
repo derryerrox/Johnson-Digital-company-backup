@@ -5,7 +5,7 @@ window.JD_CONFIG = {
   formEndpoint: "",
   turnstileSiteKey: "",
   mediaAdminUrl: "",
-  siteUrl: "https://derryerrox.github.io/johnson-digital-1/",
+  siteUrl: "https://derryerrox.github.io/Johnson-Digital-company-backup/",
   socialLinks: {
     instagram: "https://www.instagram.com/johnson_digital.co/",
     facebook: "https://www.facebook.com/share/1LvDX1KDBq/",

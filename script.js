@@ -3,8 +3,6 @@
   const menuToggle = document.querySelector(".menu-toggle");
   const navigation = document.querySelector(".primary-nav");
   const header = document.querySelector(".site-header");
-  const form = document.querySelector("#contact-form");
-  const formStatus = document.querySelector("#form-status");
 
   document.querySelector("#current-year").textContent = new Date().getFullYear();
 
@@ -17,8 +15,8 @@
       if (!siteUrl.pathname.endsWith("/")) siteUrl.pathname += "/";
       document.querySelector('link[rel="canonical"]').href = siteUrl.href;
       document.querySelector('meta[property="og:url"]').content = siteUrl.href;
-      document.querySelector('meta[property="og:image"]').content = new URL("assets/social-preview.png", siteUrl).href;
-      document.querySelector('meta[name="twitter:image"]').content = new URL("assets/social-preview.png", siteUrl).href;
+      document.querySelector('meta[property="og:image"]').content = new URL("assets/brand-board.png", siteUrl).href;
+      document.querySelector('meta[name="twitter:image"]').content = new URL("assets/brand-board.png", siteUrl).href;
     } catch (error) {
       console.error("Configure a valid HTTPS site URL.", error);
     }
@@ -106,13 +104,6 @@
     }
   }
 
-  document.querySelectorAll("[data-industry]").forEach((link) => {
-    link.addEventListener("click", () => {
-      const serviceSelect = document.querySelector("#service-required");
-      serviceSelect.value = "Industry-specific marketing";
-    });
-  });
-
   const revealItems = document.querySelectorAll(".reveal");
   if ("IntersectionObserver" in window && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
     const observer = new IntersectionObserver((entries, currentObserver) => {
@@ -156,96 +147,4 @@
       console.error("Configure a valid HTTPS image catalogue endpoint.", error);
     }
   }
-
-  const turnstileStatus = document.querySelector("#turnstile-status");
-  let turnstileWidgetId = null;
-  if (!config.formEndpoint) {
-    turnstileStatus.textContent = "The enquiry form is not active yet. Please email us or use WhatsApp while secure delivery is being set up.";
-  } else if (!config.turnstileSiteKey) {
-    turnstileStatus.textContent = "The enquiry form is not active yet. Please email us or use WhatsApp while CAPTCHA is being set up.";
-  } else {
-    const turnstileScript = document.createElement("script");
-    turnstileScript.src = "https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit";
-    turnstileScript.async = true;
-    turnstileScript.defer = true;
-    turnstileScript.onload = () => {
-      turnstileWidgetId = window.turnstile.render("#turnstile-container", {
-        sitekey: config.turnstileSiteKey,
-        theme: "light"
-      });
-      turnstileStatus.textContent = "";
-    };
-    turnstileScript.onerror = () => {
-      turnstileStatus.textContent = "CAPTCHA could not load. Check your connection and try again.";
-    };
-    document.head.appendChild(turnstileScript);
-  }
-
-  form.addEventListener("submit", async (event) => {
-    event.preventDefault();
-    formStatus.removeAttribute("data-state");
-
-    if (!form.reportValidity()) return;
-
-    if (!config.formEndpoint || !config.turnstileSiteKey) {
-      formStatus.dataset.state = "error";
-      formStatus.textContent = "Your enquiry was not sent because the secure form is not active yet. Please email us or use WhatsApp instead.";
-      return;
-    }
-
-    let endpoint;
-    try {
-      endpoint = endpointUrl("contact");
-      if (endpoint.protocol !== "https:") throw new Error("The enquiry endpoint must use HTTPS.");
-    } catch (error) {
-      console.error("Configure a valid HTTPS enquiry endpoint.", error);
-      formStatus.dataset.state = "error";
-      formStatus.textContent = "The enquiry form needs a valid secure endpoint. Please try again later.";
-      return;
-    }
-
-    if (form.elements.website.value) {
-      formStatus.dataset.state = "error";
-      formStatus.textContent = "Your enquiry could not be submitted. Please try again.";
-      return;
-    }
-
-    const turnstileToken = window.turnstile?.getResponse(turnstileWidgetId);
-    if (!turnstileToken) {
-      formStatus.dataset.state = "error";
-      formStatus.textContent = "Complete the CAPTCHA check before submitting your enquiry.";
-      return;
-    }
-
-    const submitButton = form.querySelector('button[type="submit"]');
-    submitButton.disabled = true;
-    submitButton.setAttribute("aria-busy", "true");
-    formStatus.textContent = "Sending your enquiry…";
-
-    try {
-      const payload = Object.fromEntries(new FormData(form));
-      payload.privacyConsent = form.elements.privacyConsent.checked;
-      payload.turnstileToken = turnstileToken;
-      const response = await fetch(endpoint.href, {
-        method: "POST",
-        headers: { "Content-Type": "application/json", "Accept": "application/json" },
-        body: JSON.stringify(payload)
-      });
-      if (!response.ok) {
-        const result = await response.json().catch(() => null);
-        throw new Error(result?.error || `Enquiry submission failed (${response.status}).`);
-      }
-      form.reset();
-      formStatus.dataset.state = "success";
-      formStatus.textContent = "Thank you. Your enquiry was accepted for delivery.";
-    } catch (error) {
-      console.error("Could not submit the enquiry form.", error);
-      formStatus.dataset.state = "error";
-      formStatus.textContent = error.message || "We couldn’t send your enquiry. Please try again later.";
-    } finally {
-      if (window.turnstile && turnstileWidgetId !== null) window.turnstile.reset(turnstileWidgetId);
-      submitButton.disabled = false;
-      submitButton.removeAttribute("aria-busy");
-    }
-  });
 })();
