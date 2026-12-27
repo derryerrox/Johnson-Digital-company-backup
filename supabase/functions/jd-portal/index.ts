@@ -3,7 +3,9 @@ import { adminPage } from "./admin-page.ts";
 const supabaseUrl = (Deno.env.get("SUPABASE_URL") ?? "").replace(/\/+$/, "");
 const anonKey = Deno.env.get("SUPABASE_ANON_KEY") ?? "";
 const serviceRoleKey = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY") ?? "";
-const appOrigin = (Deno.env.get("APP_ORIGIN") ?? "").replace(/\/+$/, "");
+const appBaseUrl=(Deno.env.get("APP_ORIGIN")??"").replace(/\/+$/,"");
+const appOrigin=appBaseUrl?new URL(appBaseUrl).origin:"";
+const ownerEnrollmentEmail=(Deno.env.get("JD_OWNER_ENROLLMENT_EMAIL")??"").trim().toLowerCase();
 const functionOrigin = supabaseUrl ? new URL(supabaseUrl).origin : "";
 const cookiePath = "/functions/v1/jd-portal";
 const imageBucket = "jd-site-images";
@@ -50,7 +52,7 @@ function responseHeaders(request: Request, cookies: string[] = []): Headers {
   if (origin && (origin === appOrigin || origin === functionOrigin)) {
     headers.set("Access-Control-Allow-Origin", origin);
     headers.set("Access-Control-Allow-Methods", "GET, POST, OPTIONS");
-    headers.set("Access-Control-Allow-Headers", "Content-Type");
+    headers.set("Access-Control-Allow-Headers", "Content-Type, Authorization");
     headers.set("Access-Control-Max-Age", "600");
   }
   for (const cookie of cookies) headers.append("Set-Cookie", cookie);
@@ -167,6 +169,15 @@ async function refreshSession(refreshToken: string): Promise<{ access_token: str
 }
 
 async function requireAdmin(request: Request): Promise<AdminSession | null> {
+  const origin=request.headers.get("Origin");
+  const bearer=request.headers.get("Authorization")??"";
+  if(origin===appOrigin && appOrigin){
+    if(!bearer.startsWith("Bearer "))return null;
+    const user=await authUser(bearer.slice(7));
+    const role=user&&await roleFor(user);
+    if(!user||!role)return null;
+    return {email:user.email,role,setCookies:[]};
+  }
   const cookies = cookieMap(request);
   const accessToken = cookies.get("jd_admin_access");
   if (accessToken) {
@@ -192,7 +203,7 @@ async function requireAdmin(request: Request): Promise<AdminSession | null> {
 
 function validAdminOrigin(request: Request): boolean {
   const origin = request.headers.get("Origin");
-  return origin === functionOrigin || (request.method === "GET" && !origin && request.headers.get("Sec-Fetch-Site") === "same-origin");
+  return origin === functionOrigin || (Boolean(appOrigin) && origin === appOrigin) || (request.method === "GET" && !origin && request.headers.get("Sec-Fetch-Site") === "same-origin");
 }
 
 async function serviceRequest(path: string, init: RequestInit = {}): Promise<Response> {
@@ -223,7 +234,7 @@ function publicImageUrl(storagePath: string): string {
 
 function imageUrl(image: PortalImage): string {
   if (image.storage_path) return publicImageUrl(image.storage_path);
-  if (image.fallback_url?.startsWith("/")) return `${appOrigin}${image.fallback_url}`;
+  if (image.fallback_url?.startsWith("/")) return `${appBaseUrl}${image.fallback_url}`;
   return image.fallback_url ?? "";
 }
 
@@ -396,6 +407,9 @@ async function login(request: Request): Promise<Response> {
     await requestAccess(user);
     return jsonResponse({error:"Access is not approved. The founder must review your request."},403,headers);
   }
+  if (appOrigin && request.headers.get("Origin")===appOrigin) {
+    return jsonResponse({success:true,email:user.email,role,access_token:result.access_token},200,headers);
+  }
   const expiresIn = "expires_in" in result && typeof result.expires_in === "number" ? result.expires_in : 3600;
   headers.append("Set-Cookie", sessionCookie("jd_admin_access", String(result.access_token), Math.min(expiresIn, 3600)));
   headers.append("Set-Cookie", sessionCookie("jd_admin_refresh", String(result.refresh_token), 60 * 60 * 24 * 30));
@@ -407,7 +421,7 @@ async function createAccount(request: Request): Promise<Response> {
   const body=await readJson(request,4096);
   const email=body && stringField(body,"email",254);
   const password=body && typeof body.password === "string" ? body.password : "";
-  if (!/^[0-9a-f-]{36}$/i.test(ownerUserId)) return jsonResponse({error:"Partner access is not configured yet."},503,headers);
+  if (!/^[0-9a-f-]{36}$/i.test(ownerUserId) && (!ownerEnrollmentEmail || email?.toLowerCase()!==ownerEnrollmentEmail)) return jsonResponse({error:"Partner access is not configured yet."},503,headers);
   if (!email || !/^[^\s@<>]+@[^\s@<>]+\.[^\s@<>]{2,}$/.test(email) || password.length<12 || password.length>256) return jsonResponse({error:"Enter an email and password of at least 12 characters."},400,headers);
   const limits=await Promise.all([consumeRateLimit(request,`signup-email:${email.toLowerCase()}`,3,3600),consumeRateLimit(request,`signup-source:${clientIp(request)}`,8,3600)]);
   if (limits.some(x=>!x)) return jsonResponse({error:"Please try again later."},429,headers);
@@ -660,6 +674,7 @@ Deno.serve(async (request: Request): Promise<Response> => {
       else if (action === "image-update") response = await updateImage(request);
       else response = await deleteImage(request);
       for (const cookie of session.setCookies) response.headers.append("Set-Cookie", cookie);
+      for (const [key,value] of responseHeaders(request)) if(key!=="set-cookie") response.headers.set(key,value);
       return response;
     }
 

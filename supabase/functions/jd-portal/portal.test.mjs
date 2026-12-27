@@ -58,3 +58,12 @@ test("verified new login creates pending request without session cookie; unverif
  const approved=await call("login","POST","",{email:partner+"@example.org",password:"mock-only-password"});
  assert.equal(approved.status,200);assert.match(approved.headers.get("set-cookie"),/HttpOnly/);assert.equal((await approved.json()).role,"partner");
 });
+
+test("static website CORS bearer login only approved; token never in cookie",async()=>{
+ const app="https://example.github.io";
+ const login=await handler(new Request(origin+"/functions/v1/jd-portal?action=login",{method:"POST",headers:{Origin:app,"Content-Type":"application/json"},body:JSON.stringify({email:owner+"@example.org",password:"mock-only-password"})}));
+ assert.equal(login.status,200);assert.equal(login.headers.get("set-cookie"),null);assert.equal(login.headers.get("access-control-allow-origin"),app);
+ const token=(await login.json()).access_token;
+ const res=await handler(new Request(origin+"/functions/v1/jd-portal?action=admin-images",{headers:{Origin:app,Authorization:"Bearer "+token}}));assert.equal(res.status,200);
+ const rejected=await handler(new Request(origin+"/functions/v1/jd-portal?action=admin-images",{headers:{Origin:app,Authorization:"Bearer "+pending}}));assert.equal(rejected.status,401);
+});

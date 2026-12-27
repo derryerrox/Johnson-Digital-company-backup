@@ -8,7 +8,7 @@
     if (url.protocol !== "https:" || url.username || url.password ||
         !url.pathname.endsWith("/functions/v1/jd-portal")) throw new Error("Invalid portal endpoint");
     url.search = ""; url.hash = "";
-    url.searchParams.set("page", "admin"); secureUrl = url.href;
+    secureUrl = new URL("partner.html", document.baseURI).href;
   } catch {}
   const dialog = document.createElement("dialog");
   dialog.className = "partner-entry";
@@ -19,9 +19,10 @@
   const status = dialog.querySelector(".partner-entry__availability");
   const close = dialog.querySelector(".partner-entry__close");
   if (secureUrl) {
-    status.textContent = "Continue to the secure email and password sign-in.";
+    status.textContent = window.JD_CONFIG?.partnerEnrollmentOnly ? "Founder account setup is ready. Partner access opens after founder verification." : "Continue to the secure email and password sign-in.";
     action.href = secureUrl;
     action.hidden = false;
+    if (window.JD_CONFIG?.partnerEnrollmentOnly) action.firstChild.textContent = "Set up founder account ";
   } else {
     status.textContent = "Partner sign-in is not connected yet. No credentials are collected here.";
   }

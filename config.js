@@ -4,7 +4,8 @@ window.JD_CONFIG = {
   whatsappNumber: "+254117747084",
   formEndpoint: "",
   turnstileSiteKey: "",
-  mediaAdminUrl: "",
+  mediaAdminUrl: "https://nzemmkmlcpadmxlhrsie.supabase.co/functions/v1/jd-portal",
+  partnerEnrollmentOnly: true,
   siteUrl: "https://derryerrox.github.io/Johnson-Digital-company-backup/",
   socialLinks: {
     instagram: "https://www.instagram.com/johnson_digital.co/",
