@@ -14,3 +14,119 @@ dialog.partner-entry{position:fixed;inset:0;margin:auto;width:min(92vw,440px);ma
 .partner-entry [hidden]{display:none!important}.partner-entry :focus-visible{outline:3px solid #6a2942;outline-offset:3px}
 @keyframes partnerEnter{from{opacity:0;transform:translateY(24px) scale(.96)}to{opacity:1;transform:none}}@keyframes partnerIcon{from{opacity:0;transform:scale(.72) rotate(-12deg)}to{opacity:1;transform:none}}
 @media(prefers-reduced-motion:reduce){.partner-entry,.partner-entry *{animation:none!important;transition:none!important}}
+
+/* Johnson Digital — approved identity and shared liquid-glass access surfaces */
+:root { --jd-cherry:#311522; --jd-burgundy:#6a2942; --jd-rose:#c9a0a9; --jd-porcelain:#f8f2f4; }
+.partner-login-page { min-height:100svh; }
+.partner-login-page:has(#login-panel:not([hidden])) {
+  color:var(--jd-porcelain); background:#100a11; isolation:isolate;
+}
+.partner-login-page:has(#login-panel:not([hidden]))::before { content:"";position:fixed;inset:-28%;z-index:-1;pointer-events:none;
+  background:
+   radial-gradient(ellipse at 25% 18%,#4c1c354e 0,transparent 38%),
+   radial-gradient(ellipse at 79% 74%,#6a29427a 0,transparent 32%),
+   radial-gradient(ellipse at 79% 18%,#9c6c7f24 0,transparent 25%),
+   linear-gradient(132deg,#100a11,#1b101b 48%,#120c14);
+  background-size:140% 140%;animation:jdPortalDrift 15s ease-in-out infinite alternate; }
+.partner-login-page:has(#login-panel:not([hidden]))::after { content:"";position:fixed;left:-18%;bottom:-67%;width:95%;height:95%;z-index:-1;pointer-events:none;border-radius:50%;background:radial-gradient(ellipse,#c9a0a92a,transparent 68%);filter:blur(16px);animation:jdPortalBloom 17s ease-in-out infinite alternate; }
+@keyframes jdPortalDrift {0%{transform:translate3d(-3%,-2%,0) rotate(-2deg);background-position:0 30%}100%{transform:translate3d(3%,2%,0) rotate(3deg);background-position:100% 70%}}
+@keyframes jdPortalBloom {from{transform:translate3d(0,0,0)}to{transform:translate3d(20%,-18%,0)}}
+.partner-login-page .shell { padding-top:1.6rem; }
+.partner-login-page .top {border:0;padding-bottom:0;align-items:center}
+.partner-login-page .brand { display:inline-flex;gap:.55rem;align-items:center;letter-spacing:0;font-size:.82rem;font-weight:500;text-decoration:none;color:var(--jd-cherry);padding:.53rem .9rem;border-radius:999px;border:1px solid #c9a0a950;transition:background .2s,transform .2s; }
+.partner-login-page .brand:hover{background:#c9a0a930;transform:translateX(-2px)}
+.partner-login-page:has(#login-panel:not([hidden])) .brand {color:var(--jd-porcelain);background:#f8f2f40b}
+.partner-login-page .login.panel {
+  width:min(100%,456px);max-width:none;margin:clamp(1.2rem,4vh,3rem) auto 1.4rem;padding:clamp(1.4rem,4vw,2.45rem);
+  border:1px solid #f8f2f43c;border-radius:32px;overflow:hidden;isolation:isolate;
+  background:linear-gradient(145deg,#f8f2f417 0%,#c9a0a911 34%,#31152265 100%);
+  box-shadow:0 24px 90px #10050d8a,0 1px 0 #f8f2f438 inset,0 -1px 0 #c9a0a91f inset;
+  -webkit-backdrop-filter:blur(24px) saturate(128%);backdrop-filter:blur(24px) saturate(128%);
+  animation:jdAuthEnter .68s cubic-bezier(.16,1,.3,1) both;
+}
+.partner-login-page .login.panel::before {position:absolute;inset:-20%;content:"";z-index:-1;pointer-events:none;background:radial-gradient(ellipse at 8% 2%,#f8f2f416,transparent 37%),radial-gradient(ellipse at 100% 100%,#c9a0a91e,transparent 45%);animation:jdAuthGlow 12s ease-in-out infinite alternate}
+@keyframes jdAuthGlow {from{transform:translate(-3%,-2%)}to{transform:translate(4%,3%)}}
+@keyframes jdAuthEnter {from{opacity:0;transform:translateY(18px) scale(.975)}to{opacity:1;transform:none}}
+.partner-login-page .login-icon,.partner-entry__icon { display:block;width:132px;height:auto;margin:0 auto 1rem;padding:0;border:0;border-radius:0;box-shadow:none;background:transparent;animation:jdLogoEnter .65s .08s cubic-bezier(.16,1,.3,1) both; }
+.partner-login-page .login-icon img,.partner-entry__icon img {display:block;width:100%;height:auto;object-fit:contain;}
+.partner-login-page .login[data-mode=signup] .login-icon {transform:none}
+@keyframes jdLogoEnter {from{opacity:0;transform:translateY(6px) scale(.97)}to{opacity:1;transform:none}}
+.partner-login-page .login .muted:first-of-type:not(.status) { text-align:center;color:var(--jd-rose);font-size:.67rem;font-weight:600;letter-spacing:.2em;margin:.5rem 0; }
+.partner-login-page .login h1 {text-align:center;margin:0 0 .55rem;font:500 clamp(2.0rem,5.4vw,2.7rem)/1.12 "Playfair Display",Georgia,serif;letter-spacing:-.035em;color:var(--jd-porcelain)}
+.partner-login-page .login #login-description {text-align:center;margin:.65rem 0 1.5rem;line-height:1.6;font-size:.87rem;color:#e7d4de}
+.partner-login-page .login form {gap:.93rem}
+.partner-login-page .login .field {font-size:.79rem;letter-spacing:.01em;color:#f1e9ee;gap:.45rem}
+.partner-login-page .login .field input {min-height:3.15rem; color:var(--jd-porcelain); background:#17081142;border:1px solid #c9a0a950;border-radius:14px;padding:.75rem .9rem;box-shadow:0 1px 0 #f8f2f40b inset;transition:border .2s,background .2s,box-shadow .2s;caret-color:var(--jd-rose);color-scheme:dark}
+.partner-login-page .login .field input:focus {outline:none;border-color:var(--jd-rose);background:#17081170;box-shadow:0 0 0 3px #c9a0a928}
+.partner-login-page .login .submit {min-height:3.15rem;font-weight:650;letter-spacing:.015em;color:#311522;background:linear-gradient(115deg,#d9b2bf,#c9a0a9 65%,#e3c3c9);border:1px solid #f8f2f445;box-shadow:0 7px 24px #12070e38,0 1px 0 #fff7 inset;transition:transform .25s,box-shadow .25s,filter .25s;margin-top:.45rem}
+.partner-login-page .login .submit:hover:not(:disabled){transform:translateY(-2px);filter:brightness(1.08);box-shadow:0 10px 30px #17081169}
+.partner-login-page .login .submit:active:not(:disabled){transform:scale(.98)}
+.partner-login-page .login .submit:disabled{opacity:.55;cursor:not-allowed}
+.partner-login-page .login .status:empty{display:none}
+.partner-login-page .login .status:not(:empty){border-left:2px solid #c9a0a9;margin:0;padding:.55rem .65rem;background:#f8f2f40c;color:#f1e9ee;border-radius:4px;font-size:.8rem}
+.partner-login-page .login .status[data-error=true]{color:#ffd4db;border-left-color:#f3a1a9}
+.partner-login-page .login .status[data-success=true]{color:#d9eddb;border-left-color:#a9d7b7}
+.partner-login-page .login .login-switch {display:block;width:100%;margin:.65rem auto 0;padding:.7rem .9rem;border:1px solid #c9a0a949;background:#f8f2f408;border-radius:99px;color:#ead2dd;text-decoration:none;font-size:.83rem;font-weight:600;transition:background .2s,color .2s}
+.partner-login-page .login .login-switch:hover {background:#c9a0a925;color:#fff}
+.partner-login-page .login .login-switch + .muted{margin:1rem 0 0;text-align:center;color:#d3b8c6;font-size:.71rem}
+.partner-login-page .login-form-transition{animation:jdAuthSlide .35s cubic-bezier(.16,1,.3,1) both}
+@keyframes jdAuthSlide{from{opacity:0;transform:translateX(12px)}to{opacity:1;transform:none}}
+.partner-login-page :focus-visible{outline:2px solid #e4c5d3;outline-offset:3px}
+.partner-login-page .login-switch:focus-visible,.partner-login-page .submit:focus-visible{outline:2px solid #e4c5d3;outline-offset:3px}
+/* The public footer entry dialog shares the actual portal's exact palette/logo. */
+dialog.partner-entry{width:min(92vw,430px);padding:2.1rem 2.15rem 1.7rem;background:linear-gradient(140deg,#401b2eee,#1c0d18f9 65%,#311522f8);color:var(--jd-porcelain);border:1px solid #f8f2f44d;box-shadow:0 28px 90px #140711aa,0 1px 0 #fff3 inset;backdrop-filter:blur(23px) saturate(125%);}
+.partner-entry::backdrop{background:#200c19aa;backdrop-filter:blur(14px)}
+.partner-entry__halo{inset:-12%;width:auto;height:auto;background:radial-gradient(ellipse at 90% 10%,#c9a0a947,transparent 56%);filter:blur(15px);animation:jdAuthGlow 10s ease-in-out infinite alternate}
+.partner-entry__close{color:var(--jd-porcelain);background:#f8f2f410;border:1px solid #c9a0a930;line-height:1}
+.partner-entry__close:hover{background:#c9a0a92b}
+.partner-entry__badge{display:none}
+.partner-entry__icon{width:120px;margin:0 auto .9rem}
+.partner-entry h2{font:500 clamp(1.9rem,6vw,2.6rem)/1.12 "Playfair Display",Georgia,serif;color:var(--jd-porcelain);letter-spacing:-.03em;}
+.partner-entry__description,.partner-entry__availability,.partner-entry__note{color:#ead7e1;font-size:.85rem;line-height:1.6}
+.partner-entry__availability{background:#f8f2f40f;border:1px solid #c9a0a92c;border-radius:15px;font-size:.78rem}
+.partner-entry__action{background:linear-gradient(115deg,#d9b2bf,#c9a0a9);color:#311522!important;font-weight:650;border:1px solid #f8f2f44d;box-shadow:0 8px 24px #16081050,0 1px 0 #fff5 inset}
+.partner-entry__action:hover{background:#e4c5cf!important;color:#311522!important}
+.partner-entry__note{font-size:.72rem;margin:1rem 0 0;color:#d9bccb}
+.partner-entry :focus-visible{outline:2px solid #f2d6e1;outline-offset:3px}
+@media(max-width:480px){.partner-login-page .shell{padding:1rem 1rem 2rem}.partner-login-page .login.panel{margin:1.4rem auto;padding:1.4rem 1.25rem;border-radius:26px}.partner-login-page .login-icon{width:108px;margin-bottom:.75rem}.partner-login-page .login #login-description{margin-bottom:1.15rem}.partner-login-page .login .field input,.partner-login-page .login .submit{min-height:3rem}dialog.partner-entry{padding:1.9rem 1.25rem 1.4rem}}
+@media(prefers-reduced-motion:reduce){.partner-login-page::before,.partner-login-page::after,.partner-login-page .login.panel::before,.partner-entry__halo{animation:none!important}.partner-login-page .login,.partner-login-page .login-icon,.partner-login-page .login-form-transition,.partner-entry,.partner-entry__icon{animation:none!important;transition:none!important}}
+
+/* Contained ambient light prevents decorative layers from producing scrollbars. */
+dialog.partner-entry{overflow-x:hidden;overflow-y:auto;scrollbar-width:thin;scrollbar-color:#9c6c7f #27121f;}
+.partner-entry__halo{inset:0;width:100%;height:100%;transform:none;animation:jdEntryLight 12s ease-in-out infinite alternate;background-size:150% 150%;}
+@keyframes jdEntryLight{from{background-position:0% 0%}to{background-position:100% 80%}}
+@media(prefers-reduced-motion:reduce){.partner-entry__halo{animation:none!important}}
+/* Polished, keyboard-friendly return control and post-authorization confirmation. */
+.partner-login-page .brand.auth-back {
+ width:43px;height:43px;min-width:43px;display:inline-flex;justify-content:flex-start;gap:0;overflow:hidden;
+ padding:0 10px;border-radius:999px;white-space:nowrap;
+ transition:width .38s cubic-bezier(.22,.85,.24,1),background .2s,border .2s;
+}
+.partner-login-page .brand.auth-back:hover,.partner-login-page .brand.auth-back:focus-visible {
+ width:174px;transform:none;background:#c9a0a919;border-color:#c9a0a97a;
+}
+.partner-login-page .brand.auth-back .auth-back__arrow {display:grid;flex:0 0 21px;width:21px;height:21px;place-items:center;color:inherit;letter-spacing:0;}
+.auth-back__arrow svg {width:20px;height:20px;transition:transform .35s cubic-bezier(.22,.85,.24,1);}
+.partner-login-page .brand.auth-back:hover .auth-back__arrow svg,.partner-login-page .brand.auth-back:focus-visible .auth-back__arrow svg{transform:translateX(-2px);}
+.partner-login-page .brand.auth-back .auth-back__label {display:block;flex:none;opacity:0;padding-left:9px;font-size:.81rem;color:inherit;letter-spacing:0;transition:opacity .22s,transform .35s;transform:translateX(-8px);}
+.partner-login-page .brand.auth-back:hover .auth-back__label,.partner-login-page .brand.auth-back:focus-visible .auth-back__label {opacity:1;transform:none;}
+.partner-login-page .login.panel{position:relative;}
+.partner-login-page .auth-success {
+ position:absolute;inset:0;z-index:3;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1.25rem;
+ background:radial-gradient(ellipse at 50% 44%,#6a294240 0,transparent 47%),#160b14f0;
+ border-radius:inherit;text-align:center;backdrop-filter:blur(20px);
+ animation:authConfirmIn .22s ease-out both;
+}
+.partner-login-page .auth-success p {margin:0;color:#e7ceda;font-size:.84rem;letter-spacing:.09em;font-weight:500;}
+.auth-success__glyph {width:116px;height:116px;overflow:visible;}
+.auth-success__track {stroke:#c9a0a92e;stroke-width:1.4;}
+.auth-success__ring {stroke:#c9a0a9;stroke-width:2.5;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1;transform:rotate(-90deg);transform-origin:50% 50%;animation:authRing .48s cubic-bezier(.2,.7,.2,1) forwards;filter:drop-shadow(0 0 7px #c9a0a969);}
+.auth-success__tick {stroke:#f8f2f4;stroke-width:3.7;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:1;animation:authTick .23s .43s cubic-bezier(.2,.7,.2,1) forwards;}
+@keyframes authRing {to{stroke-dashoffset:0;}}
+@keyframes authTick {to{stroke-dashoffset:0;}}
+@keyframes authConfirmIn {from{opacity:0;}to{opacity:1;}}
+@media(prefers-reduced-motion:reduce){.auth-success,.auth-success__glyph *,.auth-back,.auth-back *{animation:none!important;transition:none!important;}.auth-success__ring,.auth-success__tick{stroke-dashoffset:0;}}
+
+/* Do not leave typed credentials visible behind confirmation artwork. */
+.partner-login-page .login.is-confirming > :not(.auth-success){visibility:hidden;}
+.partner-login-page .brand.auth-back{width:44px;height:44px;min-width:44px;}

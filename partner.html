@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#171717">
+  <meta name="theme-color" content="#311522">
   <title>Partner Portal - JOHNSON DIGITAL</title>
   <style>
     :root{color-scheme:light;--ink:#171717;--espresso:#302a24;--gold:#b08d57;--champagne:#d6b779;--ivory:#f5f0e7;--sand:#e9ddc8;--taupe:#a89b88;font:15px/1.55 "Segoe UI",Arial,sans-serif}
@@ -11,18 +11,27 @@
     @media(max-width:760px){.layout{grid-template-columns:1fr}.items{grid-template-columns:1fr 1fr}.card img{height:140px}}
     @media(max-width:460px){.items,.row{grid-template-columns:1fr}.top{align-items:flex-start}.shell{padding-top:1rem}}
   [hidden]{display:none!important}:root{--ink:#311522;--espresso:#311522;--gold:#6a2942;--champagne:#c9a0a9;--ivory:#f8f2f4;--sand:#eddde4;--taupe:#9c6c7f}body{background:radial-gradient(ellipse at 50% 10%,#e8cbd6,transparent 60%),#f8f2f4}.panel{border-radius:24px;border:1px solid #d9beca;background:#fff9;box-shadow:0 14px 45px #31152212}.login{margin:7vh auto;width:min(92%,460px);padding:clamp(1.3rem,4vw,2.6rem);backdrop-filter:blur(15px);animation:enter .5s cubic-bezier(.16,1,.3,1) both}.login h1{margin:.6rem 0;font-size:clamp(2rem,6vw,3.2rem)}.login-icon{display:grid;place-items:center;width:60px;height:60px;border-radius:22px;background:#6a2942;color:#f8f2f4;box-shadow:0 8px 25px #6a29423a;transition:transform .3s}.login-icon svg{height:30px;width:30px}.login[data-mode=signup] .login-icon{transform:rotate(-10deg)}.login-form-transition{animation:panelSlide .35s cubic-bezier(.16,1,.3,1) both}.field input,.field select{border-radius:14px;border-color:#cfafbe}.field input:focus,.field select:focus{outline:2px solid #6a2942;outline-offset:2px}.submit,.top button,.secondary{border-radius:99px;transition:transform .18s,background .18s;background:#6a2942;color:#fff;border-color:#6a2942}.submit:active,.top button:active,.secondary:active{transform:scale(.97)}.login-switch{border:0;background:none;color:#6a2942;font-weight:600;padding:.6rem;cursor:pointer;text-decoration:underline}.login-switch:focus-visible,button:focus-visible{outline:2px solid #6a2942;outline-offset:3px}.partner-review-list{display:grid;gap:.75rem}.partner-row{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.6rem;padding:.8rem;background:#f8f2f4;border-radius:14px}.partner-row p{overflow-wrap:anywhere;margin:0}.card{border-radius:18px;border-color:#d9beca}.notice{border-radius:12px;background:#f8f2f4}@keyframes enter{from{opacity:0;transform:translateY(24px) scale(.96)}to{opacity:1;transform:none}}@keyframes panelSlide{from{opacity:0;transform:translateX(15px)}to{opacity:1;transform:none}}@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}</style>
+  <link rel="stylesheet" href="partner-portal.css">
 </head>
-<body>
+<body class="partner-login-page">
   <main class="shell">
-    <header class="top"><a class="brand" href="index.html" aria-label="Return to Johnson Digital">JOHNSON DIGITAL<span>PARTNER PORTAL</span></a><button id="logout" type="button" hidden>Sign out</button></header>
+    <header class="top"><a class="brand auth-back" href="index.html" aria-label="Return to website"><span class="auth-back__arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m14 6-6 6 6 6M8 12h12"/></svg></span><span class="auth-back__label" aria-hidden="true">Return to website</span></a><button id="logout" type="button" hidden>Sign out</button></header>
     <section class="login panel" id="login-panel">
-      <div class="login-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="5" y="10" width="14" height="11" rx="4"/><path d="M8 10V7a4 4 0 0 1 8 0v3M12 14v3"/></svg></div><p class="muted">PARTNER PORTAL</p><h1 id="login-title">Welcome back</h1><p id="login-description">Sign in using your approved account. New partner requests require founder approval.</p>
+      <div class="login-icon"><img src="assets/jd-portal-brand.png" alt="Johnson Digital"></div><p class="muted">PARTNER PORTAL</p><h1 id="login-title">Welcome back</h1><p id="login-description">Sign in using your approved account. New partner requests require founder approval.</p>
       <form id="login-form"><label class="field">Email<input name="email" type="email" autocomplete="username" required maxlength="254"></label><label class="field">Password<input name="password" type="password" autocomplete="current-password" required maxlength="256"></label><button class="submit" id="login-submit" type="submit">Sign in securely</button><p class="status" id="login-status" role="status" aria-live="polite"></p></form>
       <button class="login-switch" id="login-switch" type="button">Request partner access</button><p class="muted">New accounts may need a one-time email verification.</p>
+      <div class="auth-success" id="auth-success" hidden role="status" aria-live="polite">
+        <svg class="auth-success__glyph" viewBox="0 0 100 100" fill="none" aria-hidden="true">
+          <circle class="auth-success__track" cx="50" cy="50" r="39"></circle>
+          <circle class="auth-success__ring" cx="50" cy="50" r="39" pathLength="1"></circle>
+          <path class="auth-success__tick" d="m35 50 10 10 21-23" pathLength="1"></path>
+        </svg>
+        <p>Access confirmed</p>
+      </div>
     </section>
-    <section id="dashboard" hidden><section class="panel" id="partner-review" hidden><h2>Partner requests</h2><p>Only the founder can approve or revoke access.</p><p id="partner-status" role="status"></p><div class="partner-review-list" id="partner-list"></div></section>
+    <section id="dashboard" hidden><section class="panel" id="jd-text-cms" hidden></section><section class="panel" id="partner-review" hidden><h2>Partner requests</h2><p>Only the founder can approve or revoke access.</p><p id="partner-status" role="status"></p><div class="partner-review-list" id="partner-list"></div></section>
       <h1>Image library</h1><p>Upload, replace and organize site photography. Uploaded image files are compressed in your browser when possible and stored in the project's private-write, public-read image bucket.</p>
-      <div class="notice">Images marked Published appear on the website. Admin changes require an approved, signed-in account. Do not upload sensitive or private photographs.</div>
+      <div class="notice">Publishing an uploaded image replaces the website original; unpublishing or restoring returns the original. Only slots used by a page appear on that page. Admin changes require an approved, signed-in account. Do not upload sensitive or private photographs.</div>
       <div class="layout">
         <form class="editor panel" id="image-form">
           <h2 id="editor-title">Add images</h2>
@@ -41,7 +50,7 @@
       </div>
     </section>
   </main>
-  <script src="config.js"></script><script>
+  <link rel="stylesheet" href="text-cms.css"><script src="config.js"></script><script src="text-cms.js"></script><script>
   (function(){
     var endpoint='';try{var candidate=new URL(window.JD_CONFIG.mediaAdminUrl);if(candidate.protocol==='https:'&&candidate.pathname.endsWith('/functions/v1/jd-portal'))endpoint=candidate.origin+candidate.pathname;}catch(error){}
     var sessionToken='';if(location.hash&&/(access_token|refresh_token|error_description)=/.test(location.hash)){history.replaceState(null,'',location.pathname+location.search);}
@@ -62,8 +71,22 @@
       return fetch(url,settings).then(function(response){return response.json().then(function(data){if(!response.ok){throw new Error(data.error||'Request failed.');}return data;});});
     }
     function setStatus(element,message,error){element.textContent=message;element.dataset.error=error?'true':'false';element.dataset.success=error?'false':'true';}
+    async function revealAuthorizedDashboard(data){
+      // Visual confirmation only; the server has already authenticated and authorized this account.
+      if(data.success===true&&(data.role==='owner'||data.role==='partner')&&!window.matchMedia('(prefers-reduced-motion: reduce)').matches){
+        var confirmation=document.getElementById('auth-success');
+        var switchButton=document.getElementById('login-switch');
+        var form=document.getElementById('login-form');
+        confirmation.hidden=false; loginPanel.classList.add('is-confirming');
+        form.inert=true; switchButton.disabled=true;
+        await new Promise(function(resolve){window.setTimeout(resolve,900);});
+        confirmation.hidden=true; loginPanel.classList.remove('is-confirming');
+        form.inert=false; switchButton.disabled=false;
+      }
+      openDashboard(data);
+    }
     function openDashboard(data){
-      loginPanel.hidden=true;dashboard.hidden=false;logout.hidden=false;loadImages();
+      loginPanel.hidden=true;dashboard.hidden=false;logout.hidden=false;loadImages();window.JDTextCMS?.mount(api);
       var review=document.getElementById('partner-review');review.hidden=!data||data.role!=='owner';
       if(!review.hidden) loadPartners();
     }
@@ -82,7 +105,7 @@
       }).catch(function(error){setStatus(status,error.message,true);});
     }
     function closeDashboard(){
-      dashboard.hidden=true;logout.hidden=true;loginPanel.hidden=false;
+      dashboard.hidden=true;logout.hidden=true;loginPanel.hidden=false;window.JDTextCMS?.unmount();
     }
     function slug(value){return value.toLowerCase().normalize('NFKD').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,70);}
     function clearPreviews(){urls.forEach(URL.revokeObjectURL);urls=[];document.getElementById('preview').replaceChildren();}
@@ -98,7 +121,7 @@
         var section=document.createElement('p');section.textContent=record.category+' · '+record.section_name+(record.is_published?' · Published':' · Draft');body.appendChild(section);
         var key=document.createElement('p');key.textContent=record.image_key;body.appendChild(key);
         var actions=document.createElement('div');actions.className='card__actions';var edit=document.createElement('button');edit.type='button';edit.textContent='Edit / replace';edit.addEventListener('click',function(){editRecord(record);});actions.appendChild(edit);
-        var remove=document.createElement('button');remove.type='button';remove.textContent='Delete';remove.className='danger';remove.addEventListener('click',function(){deleteRecord(record);});actions.appendChild(remove);
+        var remove=document.createElement('button');remove.type='button';remove.textContent='Restore original image';remove.className='danger';remove.addEventListener('click',function(){deleteRecord(record);});actions.appendChild(remove);
         body.appendChild(actions);card.appendChild(body);list.appendChild(card);
       });
       if(!records.length){var empty=document.createElement('p');empty.className='muted';empty.textContent='No images have been added to the media library yet.';list.appendChild(empty);}
@@ -116,9 +139,9 @@
       fileInput.value='';queuedFiles=[];clearPreviews();imageForm.scrollIntoView({behavior:'smooth',block:'start'});
     }
     function deleteRecord(record){
-      if(!confirm('Delete "'+record.title+'" from the image library?'))return;
+      if(!confirm('Restore original image "'+record.title+'" from the image library?'))return;
       api('image-delete',{method:'POST',body:JSON.stringify({image_key:record.image_key})})
-      .then(function(){setStatus(document.getElementById('library-status'),'Image deleted.',false);loadImages();})
+      .then(function(){setStatus(document.getElementById('library-status'),'Original image restored.',false);loadImages();})
       .catch(function(error){setStatus(document.getElementById('library-status'),error.message,true);});
     }
     async function optimize(file){
@@ -149,7 +172,7 @@
       event.preventDefault();var form=new FormData(event.currentTarget);var status=document.getElementById('login-status'),submit=document.getElementById('login-submit');submit.disabled=true;
       var creating=signup;
       api(creating?'signup':'login',{method:'POST',body:JSON.stringify({email:form.get('email'),password:form.get('password')})})
-        .then(function(data){loginForm.elements.password.value='';if(creating){setLoginMode(false);setStatus(status,data.message,false);}else if(data.access_token){sessionToken=data.access_token;openDashboard(data);}else{setStatus(status,'Secure sign-in unavailable.',true);}}).catch(function(error){setStatus(status,error.message,true);loginForm.elements.password.value='';}).finally(function(){submit.disabled=false;});
+        .then(function(data){loginForm.elements.password.value='';if(creating){setLoginMode(false);setStatus(status,data.message,false);}else if(data.access_token){sessionToken=data.access_token;return revealAuthorizedDashboard(data);}else{setStatus(status,'Secure sign-in unavailable.',true);}}).catch(function(error){setStatus(status,error.message,true);loginForm.elements.password.value='';}).finally(function(){submit.disabled=false;});
     });
     logout.addEventListener('click',function(){sessionToken='';closeDashboard();});
     document.getElementById('refresh').addEventListener('click',loadImages);

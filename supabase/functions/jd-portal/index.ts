@@ -1,3 +1,4 @@
+import { textSlots } from "./text-slots.ts";
 import { adminPage } from "./admin-page.ts";
 
 const supabaseUrl = (Deno.env.get("SUPABASE_URL") ?? "").replace(/\/+$/, "");
@@ -455,6 +456,37 @@ async function reviewPartners(request: Request, session: AdminSession): Promise<
   return jsonResponse({success:true},200,headers);
 }
 
+const slotMap=new Map<string,(typeof textSlots)[number]>(textSlots.map(slot=>[slot.key,slot]));
+async function publishedText() {
+  const result=await serviceRequest("/rest/v1/jd_site_text?select=text_key,mode,text_value");
+  if(!result.ok)throw new Error("Content catalogue unavailable.");
+  const rows=await result.json() as Array<{text_key:string;mode:string;text_value:string}>;
+  return rows.filter(row=>slotMap.has(row.text_key)).map(row=>({text_key:row.text_key,mode:row.mode,text_value:row.text_value}));
+}
+async function publishText(request:Request, session:AdminSession):Promise<Response>{
+  const headers=responseHeaders(request,session.setCookies);
+  const body=await readJson(request,4096);
+  if(!body||Object.keys(body).some(key=>!["text_key","mode","text_value"].includes(key)))return jsonResponse({error:"Invalid content update."},400,headers);
+  const key=typeof body.text_key==="string"?body.text_key:"";
+  const slot=slotMap.get(key);
+  if(!slot)return jsonResponse({error:"Unknown or protected text field."},400,headers);
+  if(body.mode==="default"){
+    const response=await serviceRequest("/rest/v1/jd_site_text?text_key=eq."+encodeURIComponent(key),{method:"DELETE"});
+    if(!response.ok)throw new Error("Restore failed.");
+    return jsonResponse({success:true},200,headers);
+  }
+  if(body.mode!=="replace"&&body.mode!=="hide")return jsonResponse({error:"Invalid text action."},400,headers);
+  const value=typeof body.text_value==="string"?body.text_value.trim():"";
+  if(body.mode==="hide"&&(!slot.can_hide||value!==""))return jsonResponse({error:"This field cannot be hidden."},400,headers);
+  if(body.mode==="replace"&&(!value||value.length>slot.max_length||/[<>\u0000-\u0008\u000b\u000c\u000e-\u001f\u007f]/.test(value)))return jsonResponse({error:"Enter plain text within the displayed character limit. HTML is not allowed."},400,headers);
+  const response=await serviceRequest("/rest/v1/jd_site_text?on_conflict=text_key",{
+    method:"POST",headers:{Prefer:"resolution=merge-duplicates,return=minimal"},
+    body:JSON.stringify({text_key:key,mode:body.mode,text_value:value,updated_at:new Date().toISOString()})
+  });
+  if(!response.ok)throw new Error("Content publish failed.");
+  return jsonResponse({success:true},200,headers);
+}
+
 async function uploadImage(request: Request): Promise<Response> {
   const lengthHeader = request.headers.get("Content-Length");
   const length = Number(lengthHeader);
@@ -567,13 +599,14 @@ async function deleteImage(request: Request): Promise<Response> {
   const body = await readJson(request, 2048);
   const imageKey = body ? stringField(body, "image_key", 80) : null;
   if (!imageKey || !/^[a-z0-9][a-z0-9-]{1,79}$/.test(imageKey)) return jsonResponse({ error: "Invalid image key." }, 400);
-  const lookup = await serviceRequest(`/rest/v1/jd_site_images?select=storage_path&image_key=eq.${encodeURIComponent(imageKey)}`);
+  const lookup = await serviceRequest(`/rest/v1/jd_site_images?select=storage_path,fallback_url&image_key=eq.${encodeURIComponent(imageKey)}`);
   if (!lookup.ok) throw new Error(`Image lookup failed (${lookup.status}).`);
-  const rows = await lookup.json() as Array<{ storage_path: string | null }>;
+  const rows = await lookup.json() as Array<{ storage_path: string | null; fallback_url: string | null }>;
   if (!rows.length) return jsonResponse({ error: "Image not found." }, 404);
   const deletion = await serviceRequest(`/rest/v1/jd_site_images?image_key=eq.${encodeURIComponent(imageKey)}`, {
-    method: "DELETE",
-    headers: { "Prefer": "return=minimal" }
+    method: rows[0].fallback_url ? "PATCH" : "DELETE",
+    headers: { "Prefer": "return=minimal" },
+    ...(rows[0].fallback_url ? {body:JSON.stringify({storage_path:null,is_published:true,updated_at:new Date().toISOString()})}:{})
   });
   if (!deletion.ok) throw new Error(`Image record deletion failed (${deletion.status}).`);
   if (rows[0].storage_path) {
@@ -626,11 +659,23 @@ Deno.serve(async (request: Request): Promise<Response> => {
           image_key: image.image_key,
           title: image.title,
           alt_text: image.alt_text,
-          public_url: imageUrl(image)
+          public_url: imageUrl(image),
+          managed: Boolean(image.storage_path)
         }))
       }, 200, headers);
     }
 
+    if (action === "site-text" && request.method === "GET") {
+      return jsonResponse({text:await publishedText()},200,headers);
+    }
+    if (["text-admin","text-publish"].includes(action)) {
+      if (!validAdminOrigin(request)) return jsonResponse({error:"Origin is not allowed."},403,headers);
+      const session=await requireAdmin(request);
+      if (!session) return jsonResponse({error:"Sign in to edit website content."},401,headers);
+      if(action==="text-admin" && request.method==="GET")return jsonResponse({slots:textSlots,text:await publishedText()},200,responseHeaders(request,session.setCookies));
+      if(action==="text-publish" && request.method==="POST")return await publishText(request,session);
+      return jsonResponse({error:"Method not allowed."},405,headers);
+    }
     if (action === "signup" && request.method === "POST") {
       if (!validAdminOrigin(request)) return jsonResponse({error:"Origin is not allowed."},403,headers);
       return await createAccount(request);

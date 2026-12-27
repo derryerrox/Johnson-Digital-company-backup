@@ -120,9 +120,10 @@
     revealItems.forEach((item) => item.classList.add("is-visible"));
   }
 
-  if (config.formEndpoint) {
+  if (config.mediaAdminUrl || config.formEndpoint) {
     try {
-      const imageEndpoint = endpointUrl("images");
+      const imageEndpoint = new URL(config.mediaAdminUrl || config.formEndpoint);
+      imageEndpoint.searchParams.set("action", "images");
       if (imageEndpoint.protocol !== "https:") throw new Error("The image catalogue endpoint must use HTTPS.");
       fetch(imageEndpoint.href, { headers: { "Accept": "application/json" } })
         .then((response) => {
@@ -131,7 +132,7 @@
         })
         .then((result) => {
           if (!Array.isArray(result.images)) throw new Error("Image catalogue response is invalid.");
-          const imageMap = new Map(result.images.map((image) => [image.image_key, image]));
+          const imageMap = new Map(result.images.filter((image) => image.managed === true).map((image) => [image.image_key, image]));
           document.querySelectorAll("[data-image-key]").forEach((element) => {
             const image = imageMap.get(element.dataset.imageKey);
             if (!image || typeof image.public_url !== "string" || !image.public_url.startsWith("https://")) return;
@@ -148,4 +149,7 @@
       console.error("Configure a valid HTTPS image catalogue endpoint.", error);
     }
   }
+  const contentScript=document.createElement("script");
+  contentScript.src="site-content.js";
+  document.head.append(contentScript);
 })();

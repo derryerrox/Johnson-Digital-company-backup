@@ -73,3 +73,10 @@ main:has(> .hero), main:has(> .not-found) { padding-top:0; }
  .hero__video {object-position:83% center;}
  .hero__shade {background:linear-gradient(90deg,rgb(20 9 19 / 47%),rgb(31 16 31 / 27%));}
 }
+/* Smoked-black glass creates clear separation from the burgundy hero. */
+.site-header,.site-header.is-scrolled {
+ background:linear-gradient(125deg,rgb(248 242 244 / 13%),rgb(201 160 169 / 3%) 23%,transparent 62%,rgb(201 160 169 / 9%)),rgb(12 7 12 / 67%);
+ border-color:rgb(201 160 169 / 37%);box-shadow:0 1px 1px rgb(248 242 244 / 24%) inset,0 -1px 0 rgb(201 160 169 / 9%) inset,0 10px 38px rgb(12 4 10 / 31%);-webkit-backdrop-filter:blur(28px) saturate(165%);backdrop-filter:blur(28px) saturate(165%);
+}
+.site-header.is-scrolled {background:rgb(12 7 12 / 76%);}
+@media(max-width:780px){.primary-nav{background:rgb(18 10 16 / 97%);border-color:rgb(201 160 169 / 32%)}}
