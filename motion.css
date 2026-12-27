@@ -121,3 +121,10 @@ body:has(.hero) .site-header:not(.is-scrolled){
  }
  .primary-nav::after{content:"";position:absolute;inset:3px;z-index:-1;pointer-events:none;border-radius:calc(1.5rem - 3px);box-shadow:0 1px 0 rgb(248 242 244 / 10%) inset;background:linear-gradient(155deg,rgb(248 242 244 / 5%),transparent 62%);}
 }
+/* Borderless liquid glass: broad reflected light and diffuse depth, never a rim. */
+.site-header,.site-header.is-scrolled{border-color:transparent;box-shadow:0 9px 30px rgb(12 4 10 / 31%),0 18px 56px rgb(106 41 66 / 16%);}
+.site-header::before,.site-header::after{inset:0;border-radius:inherit;box-shadow:none;}
+.site-header::before{background:radial-gradient(ellipse at 16% 0%,rgb(248 242 244 / 15%),transparent 45%);}
+.site-header::after{background:radial-gradient(ellipse at 90% 100%,rgb(201 160 169 / 11%),transparent 37%);}
+.site-header .jd-nav-indicator{border-color:transparent;box-shadow:none;}
+@media(max-width:780px){.primary-nav{border-color:transparent;box-shadow:0 13px 32px rgb(12 4 10 / 25%);}.primary-nav::after{inset:0;border-radius:inherit;box-shadow:none;background:radial-gradient(ellipse at 10% 0%,rgb(248 242 244 / 8%),transparent 55%);}}

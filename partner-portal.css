@@ -182,3 +182,16 @@ dialog.partner-entry::after{
  box-shadow:0 1px 0 #f8f2f42b inset,0 -1px 0 #c9a0a917 inset;
 }
 @media(max-width:480px){.partner-login-page .login.panel::after{border-radius:21px}}
+/* Borderless glass: keep surface depth without decorative hairlines. */
+.partner-login-page .login.panel{border-color:transparent;box-shadow:0 28px 85px #10050d84,0 0 72px #6a294224;}
+.partner-login-page .login.panel::after{inset:0;border-radius:inherit;box-shadow:none; background:radial-gradient(ellipse at 5% 3%,#f8f2f414,transparent 50%),radial-gradient(ellipse at 96% 96%,#c9a0a914,transparent 45%);}
+.partner-login-page .login.panel::before{box-shadow:none;border-color:transparent;}
+.partner-login-page .login .field input{border-color:transparent;background:#10061078;box-shadow:inset 0 4px 12px #10060f24;}
+.partner-login-page .login .field input:focus{border-color:transparent;background:#100610a0;box-shadow:none;}
+.partner-login-page .login .field input:focus-visible{outline:2px solid #c9a0a9;outline-offset:2px;}
+.partner-login-page .login .submit{border-color:transparent;box-shadow:0 7px 24px #12070e38;}
+.partner-login-page .login .login-switch{border-color:transparent;background:#f8f2f411;}
+.partner-login-page .brand.auth-back,.partner-login-page .brand.auth-back:hover,.partner-entry__close,.partner-entry__availability,.partner-entry__action{border-color:transparent;box-shadow:none;}
+.partner-login-page #dashboard .panel{border-color:transparent;box-shadow:0 12px 38px #3115220c;}
+dialog.partner-entry{border-color:transparent;box-shadow:0 27px 84px #140711b0,0 0 62px #6a29422a;}
+dialog.partner-entry::after{inset:0;border-radius:inherit;box-shadow:none;background:radial-gradient(ellipse at 6% 1%,#f8f2f417,transparent 48%),radial-gradient(ellipse at 93% 95%,#c9a0a910,transparent 50%);}
