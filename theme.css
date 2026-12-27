@@ -163,3 +163,59 @@ html[data-theme="light"] dialog.partner-entry::after{box-shadow:none;inset:0;bor
 /* Control and SVG are concentric even with the portal's broad button styles. */
 .site-header .theme-toggle,.partner-login-page .top .theme-toggle{align-self:center;position:relative;display:grid;place-items:center;box-sizing:border-box;padding:0;line-height:1;vertical-align:middle;}
 .site-header .theme-toggle svg,.partner-login-page .top .theme-toggle svg{grid-area:1/1;place-self:center;display:block;flex:none;margin:0;}
+/* The approved navbar's optical treatment, applied to controls only. The navbar shell is unchanged. */
+:is(.button,.nav-cta,.text-link,.industry-card__link,.menu-toggle,.partner-entry__action,.theme-toggle),
+.partner-login-page :is(.login .submit,.login .login-switch,.brand.auth-back,.secondary,.card__actions button),
+html[data-theme="light"] :is(.nav-cta,.menu-toggle,.theme-toggle,.partner-entry__action),
+html[data-theme="light"] .section-dark:not(.hero) :is(.text-link--light,.industry-card__link),
+html[data-theme="light"] .partner-login-page :is(.login .submit,.login .login-switch,.brand.auth-back){
+ --jd-control-tint:rgb(49 21 34 / 83%);
+ --jd-control-reflection:rgb(248 242 244 / 19%);
+ --jd-control-ambient:rgb(201 160 169 / 13%);
+ color:#f8f2f4;
+ background:radial-gradient(ellipse at 16% 0%,var(--jd-control-reflection),transparent 55%),radial-gradient(ellipse at 90% 100%,var(--jd-control-ambient),transparent 48%),var(--jd-control-tint);
+ -webkit-backdrop-filter:blur(20px) saturate(155%);backdrop-filter:blur(20px) saturate(155%);
+ border-color:transparent;box-shadow:0 8px 23px rgb(12 4 10 / 18%),0 0 23px rgb(106 41 66 / 12%);
+}
+/* Brighter primary actions; quieter secondary glass on the cinematic dark surfaces. */
+.hero .hero__actions .button--light,html[data-theme="light"] .hero .hero__actions .button--light,
+dialog.partner-entry .partner-entry__action,html[data-theme="light"] dialog.partner-entry .partner-entry__action,
+.partner-login-page .login .submit,html[data-theme="light"] .partner-login-page .login .submit{
+ --jd-control-tint:rgb(106 41 66 / 84%);--jd-control-reflection:rgb(248 242 244 / 22%);color:#f8f2f4!important;
+ background:radial-gradient(ellipse at 16% 0%,var(--jd-control-reflection),transparent 55%),radial-gradient(ellipse at 90% 100%,var(--jd-control-ambient),transparent 48%),var(--jd-control-tint);
+ box-shadow:0 8px 28px rgb(12 4 10 / 25%),0 0 25px rgb(106 41 66 / 18%);border-color:transparent;
+}
+.hero .hero__actions .text-link,.section-dark .text-link--light,.industry-card__link,.partner-login-page .login .login-switch{
+ --jd-control-tint:rgb(12 7 12 / 61%);--jd-control-reflection:rgb(248 242 244 / 16%);color:#f8f2f4;
+ background:radial-gradient(ellipse at 16% 0%,var(--jd-control-reflection),transparent 55%),radial-gradient(ellipse at 90% 100%,var(--jd-control-ambient),transparent 48%),var(--jd-control-tint);
+}
+/* The small header controls maintain a translucent, distinctly brighter rose surface. */
+.site-header :is(.nav-cta,.menu-toggle),.site-header .theme-toggle,.partner-login-page .top .theme-toggle,.partner-login-page .brand.auth-back{
+ --jd-control-tint:rgb(106 41 66 / 57%);--jd-control-reflection:rgb(248 242 244 / 20%);
+ background:radial-gradient(ellipse at 16% 0%,var(--jd-control-reflection),transparent 55%),radial-gradient(ellipse at 90% 100%,var(--jd-control-ambient),transparent 48%),var(--jd-control-tint);color:#f8f2f4;
+ border-color:transparent;box-shadow:0 5px 18px rgb(12 4 10 / 14%);
+}
+html[data-theme="light"] :is(.site-header,.partner-login-page .top) .theme-toggle,html[data-theme="light"] .partner-login-page .brand.auth-back{
+ --jd-control-tint:rgb(201 160 169 / 24%);--jd-control-reflection:rgb(255 255 255 / 48%);color:#6a2942;
+ background:radial-gradient(ellipse at 16% 0%,var(--jd-control-reflection),transparent 55%),radial-gradient(ellipse at 90% 100%,var(--jd-control-ambient),transparent 48%),var(--jd-control-tint);border-color:transparent;
+}
+html[data-theme="light"] .partner-login-page .login .login-switch{
+ --jd-control-tint:rgb(201 160 169 / 33%);--jd-control-reflection:rgb(255 255 255 / 48%);color:#6a2942;
+ background:radial-gradient(ellipse at 16% 0%,var(--jd-control-reflection),transparent 55%),radial-gradient(ellipse at 90% 100%,var(--jd-control-ambient),transparent 48%),var(--jd-control-tint);border-color:transparent;
+}
+/* Preserve readable labels, hover feedback and the independent magnetic translation. */
+:is(.button,.nav-cta,.text-link,.industry-card__link,.menu-toggle,.theme-toggle,.partner-entry__action):hover,
+.partner-login-page :is(.login .submit,.login .login-switch,.brand.auth-back,.secondary,.card__actions button):hover{filter:brightness(1.12);border-color:transparent;}
+:is(.button,.nav-cta,.text-link,.industry-card__link,.menu-toggle,.theme-toggle,.partner-entry__action):focus-visible,.partner-login-page :is(.login .submit,.login .login-switch,.brand.auth-back,.secondary,.card__actions button):focus-visible{outline:2px solid #c9a0a9;outline-offset:3px;}
+html[data-theme="light"] :is(.button,.nav-cta,.text-link,.industry-card__link,.menu-toggle,.theme-toggle,.partner-entry__action):focus-visible,html[data-theme="light"] .partner-login-page :is(.login .submit,.login .login-switch,.brand.auth-back):focus-visible{outline-color:#6a2942;}
+:is(.button,.nav-cta,.text-link,.industry-card__link,.menu-toggle,.theme-toggle,.partner-entry__action):hover,
+.hero .hero__actions :is(.button--light,.text-link):hover,
+html[data-theme="light"] .section-dark:not(.hero) :is(.text-link--light,.industry-card__link):hover,
+html[data-theme="light"] .site-header :is(.nav-cta,.menu-toggle,.theme-toggle):hover,
+.partner-login-page :is(.login .submit,.login .login-switch,.brand.auth-back,.secondary,.card__actions button):hover,
+html[data-theme="light"] .partner-login-page :is(.login .submit,.login .login-switch,.brand.auth-back):hover{
+ background:radial-gradient(ellipse at 16% 0%,var(--jd-control-reflection),transparent 55%),radial-gradient(ellipse at 90% 100%,var(--jd-control-ambient),transparent 48%),var(--jd-control-tint);color:#f8f2f4;
+}
+html[data-theme="light"] :is(.site-header,.partner-login-page .top) .theme-toggle:hover,html[data-theme="light"] .partner-login-page :is(.brand.auth-back,.login .login-switch):hover{color:#6a2942;}
+.site-header .theme-toggle:hover{color:#f8f2f4;}
+html[data-theme="light"] .site-header .theme-toggle:hover{color:#6a2942;}

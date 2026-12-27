@@ -195,3 +195,9 @@ dialog.partner-entry::after{
 .partner-login-page #dashboard .panel{border-color:transparent;box-shadow:0 12px 38px #3115220c;}
 dialog.partner-entry{border-color:transparent;box-shadow:0 27px 84px #140711b0,0 0 62px #6a29422a;}
 dialog.partner-entry::after{inset:0;border-radius:inherit;box-shadow:none;background:radial-gradient(ellipse at 6% 1%,#f8f2f417,transparent 48%),radial-gradient(ellipse at 93% 95%,#c9a0a910,transparent 50%);}
+/* The native top-layer dialog overlays the current page, not a replacement screen. */
+html:has(dialog.partner-entry[open]){overscroll-behavior:none;}
+dialog.partner-entry{overscroll-behavior:contain;}
+dialog.partner-entry::backdrop{background:rgb(24 12 23 / 35%);-webkit-backdrop-filter:blur(10px) saturate(115%);backdrop-filter:blur(10px) saturate(115%);}
+dialog.partner-entry{background:radial-gradient(ellipse at 12% 0%,#c9a0a92b,transparent 45%),linear-gradient(145deg,#3d1d2fbb,#1c0d18ce 65%,#311522c2);}
+dialog.partner-entry .partner-entry__action:hover,html[data-theme="light"] dialog.partner-entry .partner-entry__action:hover{background:radial-gradient(ellipse at 16% 0%,var(--jd-control-reflection),transparent 55%),radial-gradient(ellipse at 90% 100%,var(--jd-control-ambient),transparent 48%),var(--jd-control-tint)!important;color:#f8f2f4!important;}

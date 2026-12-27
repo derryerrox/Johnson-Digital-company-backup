@@ -140,7 +140,7 @@ export const adminPage = String.raw`<!doctype html>
       document.getElementById('login-description').textContent=mode?'Create a verified account, then sign in to request founder approval.':'Sign in using your approved account. New partner requests require founder approval.';
       document.getElementById('login-submit').textContent=mode?'Create account':'Sign in securely';
       modeSwitch.textContent=mode?'Back to sign in':'Request partner access';
-      var password=loginForm.elements.password;password.autocomplete=mode?'new-password':'current-password';password.minLength=mode?12:1;password.value='';
+      var password=loginForm.elements.password;password.autocomplete=mode?'new-password':'current-password';password.minLength=mode?8:1;password.value='';
       loginForm.elements.email.focus();
     }
     modeSwitch.addEventListener('click',function(){setLoginMode(!signup);});

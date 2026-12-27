@@ -2,6 +2,7 @@
 verify_jwt = false
 
 [auth]
+minimum_password_length = 8
 site_url = "https://derryerrox.github.io/Johnson-Digital-company-backup/partner.html"
 additional_redirect_urls = ["https://derryerrox.github.io/Johnson-Digital-company-backup/partner.html"]
 

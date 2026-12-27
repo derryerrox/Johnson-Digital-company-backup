@@ -423,7 +423,7 @@ async function createAccount(request: Request): Promise<Response> {
   const email=body && stringField(body,"email",254);
   const password=body && typeof body.password === "string" ? body.password : "";
   if (!/^[0-9a-f-]{36}$/i.test(ownerUserId) && (!ownerEnrollmentEmail || email?.toLowerCase()!==ownerEnrollmentEmail)) return jsonResponse({error:"Partner access is not configured yet."},503,headers);
-  if (!email || !/^[^\s@<>]+@[^\s@<>]+\.[^\s@<>]{2,}$/.test(email) || password.length<12 || password.length>256) return jsonResponse({error:"Enter an email and password of at least 12 characters."},400,headers);
+  if (!email || !/^[^\s@<>]+@[^\s@<>]+\.[^\s@<>]{2,}$/.test(email) || password.length<8 || password.length>256) return jsonResponse({error:"Enter an email and password of at least 8 characters."},400,headers);
   const limits=await Promise.all([consumeRateLimit(request,`signup-email:${email.toLowerCase()}`,3,3600),consumeRateLimit(request,`signup-source:${clientIp(request)}`,8,3600)]);
   if (limits.some(x=>!x)) return jsonResponse({error:"Please try again later."},429,headers);
   const response=await fetch(`${supabaseUrl}/auth/v1/signup`,{

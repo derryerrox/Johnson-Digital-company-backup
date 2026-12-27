@@ -9,6 +9,7 @@ const json=(data,status=200)=>new Response(JSON.stringify(data),{status,headers:
 globalThis.fetch=async (input,init={})=>{
  const url=new URL(input), token=new Headers(init.headers).get("Authorization")?.replace("Bearer ","");
  if(url.pathname==="/rest/v1/rpc/jd_consume_contact_limit")return json(true);
+ if(url.pathname==="/auth/v1/signup")return json({user:{id:"fictional-only"}});
  if(url.pathname==="/auth/v1/token"){
    const {email}=JSON.parse(init.body);
    const id=email.split("@")[0];
@@ -90,4 +91,11 @@ test("approved partner publishes, public reads only safe content, owner restores
  assert.equal((await call("text-publish","POST",owner,{text_key:"index-extra",mode:"hide",text_value:""})).status,200);
  assert.equal((await call("text-publish","POST",owner,{text_key:"index-extra",mode:"default",text_value:""})).status,200);
  assert.deepEqual((await (await call("site-text")).json()).text,[]);
+});
+
+test("signup accepts 8 characters, rejects 7 and over 256; no real signup",async()=>{
+ const email="fictional-password-boundary@example.invalid";
+ assert.equal((await call("signup","POST","",{email,password:"aB1#xyZ"})).status,400);
+ assert.equal((await call("signup","POST","",{email,password:"aB1#xyZ8"})).status,200);
+ assert.equal((await call("signup","POST","",{email,password:"x".repeat(257)})).status,400);
 });

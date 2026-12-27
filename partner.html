@@ -20,7 +20,7 @@
     <header class="top"><a class="brand auth-back" href="index.html" aria-label="Return to website"><span class="auth-back__arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m14 6-6 6 6 6M8 12h12"/></svg></span><span class="auth-back__label" aria-hidden="true">Return to website</span></a><button id="logout" type="button" hidden>Sign out</button></header>
     <section class="login panel" id="login-panel">
       <div class="login-icon"><img src="assets/jd-portal-brand.png" alt="Johnson Digital"></div><p class="muted">PARTNER PORTAL</p><h1 id="login-title">Welcome back</h1><p id="login-description">Sign in using your approved account. New partner requests require founder approval.</p>
-      <form id="login-form"><label class="field">Email<input name="email" type="email" autocomplete="username" required maxlength="254"></label><div class="field"><label for="portal-password">Password</label><div class="password-input-wrap"><input id="portal-password" name="password" type="password" autocomplete="current-password" required maxlength="256"><button type="button" id="password-visibility" class="password-visibility" aria-label="Show password" aria-pressed="false" aria-controls="portal-password"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="password-eye-outline" d="M2 12s3.7-6 10-6 10 6 10 6-3.7 6-10 6-10-6-10-6Z"/><circle class="password-eye-pupil" cx="12" cy="12" r="2.7"/><path class="password-eye-slash" d="M4 20 20 4" pathLength="1"/></svg></button></div><div class="password-requirement" id="password-requirement" hidden><div class="password-requirement__meter" aria-hidden="true"><span></span></div><p id="password-feedback" aria-live="polite">Use at least 12 characters.</p></div></div><button class="submit" id="login-submit" type="submit">Sign in securely</button><p class="status" id="login-status" role="status" aria-live="polite"></p></form>
+      <form id="login-form"><label class="field">Email<input name="email" type="email" autocomplete="username" required maxlength="254"></label><div class="field"><label for="portal-password">Password</label><div class="password-input-wrap"><input id="portal-password" name="password" type="password" autocomplete="current-password" required maxlength="256"><button type="button" id="password-visibility" class="password-visibility" aria-label="Show password" aria-pressed="false" aria-controls="portal-password"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="password-eye-outline" d="M2 12s3.7-6 10-6 10 6 10 6-3.7 6-10 6-10-6-10-6Z"/><circle class="password-eye-pupil" cx="12" cy="12" r="2.7"/><path class="password-eye-slash" d="M4 20 20 4" pathLength="1"/></svg></button></div><div class="password-requirement" id="password-requirement" hidden><div class="password-requirement__meter" aria-hidden="true"><span></span></div><p id="password-feedback" aria-live="polite">Use at least 8 characters.</p></div></div><button class="submit" id="login-submit" type="submit">Sign in securely</button><p class="status" id="login-status" role="status" aria-live="polite"></p></form>
       <button class="login-switch" id="login-switch" type="button">Request partner access</button><p class="muted">New accounts may need a one-time email verification.</p>
       <div class="auth-success" id="auth-success" hidden role="status" aria-live="polite">
         <svg class="auth-success__glyph" viewBox="0 0 100 100" fill="none" aria-hidden="true">
@@ -170,11 +170,11 @@
       passwordVisibility.setAttribute('aria-label','Show password');
     }
     function updatePasswordFeedback(){
-      var length=passwordInput.value.length, meets=length>=12;
+      var length=passwordInput.value.length, meets=length>=8;
       passwordRequirement.hidden=!signup;
       passwordRequirement.classList.toggle('is-met',meets);
-      passwordRequirement.style.setProperty('--password-progress',Math.min(100,length/12*100)+'%');
-      var text=meets?'Minimum 12 characters met.':'Use at least 12 characters.';
+      passwordRequirement.style.setProperty('--password-progress',Math.min(100,length/8*100)+'%');
+      var text=meets?'Minimum 8 characters met.':'Use at least 8 characters.';
       if(passwordFeedback.textContent!==text)passwordFeedback.textContent=text;
     }
     passwordVisibility.addEventListener('click',function(){
@@ -190,7 +190,7 @@
       document.getElementById('login-description').textContent=mode?(window.JD_CONFIG?.partnerEnrollmentOnly?'Use your approved founder email and choose a private password. Verify your email once.':'Create a verified account, then sign in to request founder approval.'):'Sign in using your approved account. New partner requests require founder approval.';
       document.getElementById('login-submit').textContent=mode?'Create account':'Sign in securely';
       modeSwitch.textContent=mode?'Back to sign in':(window.JD_CONFIG?.partnerEnrollmentOnly?'Create founder account':'Request partner access');
-      var password=loginForm.elements.password;password.autocomplete=mode?'new-password':'current-password';password.minLength=mode?12:1;password.value='';resetPasswordVisibility();updatePasswordFeedback();
+      var password=loginForm.elements.password;password.autocomplete=mode?'new-password':'current-password';password.minLength=mode?8:1;password.value='';resetPasswordVisibility();updatePasswordFeedback();
       loginForm.elements.email.focus();
     }
     modeSwitch.addEventListener('click',function(){setLoginMode(!signup);});

@@ -26,7 +26,7 @@
   } else {
     status.textContent = "Partner sign-in is not connected yet. No credentials are collected here.";
   }
-  let trigger;
+  let trigger, savedScroll;
   for (const link of links) {
     link.textContent = "Partner Portal";
     link.hidden = false;
@@ -35,11 +35,32 @@
     link.setAttribute("aria-haspopup", "dialog");
     link.addEventListener("click", (event) => {
       event.preventDefault(); trigger = link;
-      if (!dialog.open) dialog.showModal();
-      close.focus();
+      if (!dialog.open) {
+        savedScroll = {left:window.scrollX,top:window.scrollY};
+        dialog.showModal();
+        window.scrollTo({...savedScroll,behavior:"instant"});
+        requestAnimationFrame(() => { if(dialog.open && savedScroll) window.scrollTo({...savedScroll,behavior:"instant"}); });
+      }
+      close.focus({preventScroll:true});
     });
   }
+  // A native top-layer dialog makes the page inert. Block only gestures on its backdrop,
+  // keeping the original scroll geometry and native scrolling inside short viewports.
+  function keepBackgroundStill(event) {
+    if (!dialog.open) return;
+    const point = event.touches?.[0] || event;
+    const rect = dialog.getBoundingClientRect();
+    const outside = point.clientX < rect.left || point.clientX > rect.right || point.clientY < rect.top || point.clientY > rect.bottom;
+    const noRoom = dialog.scrollHeight <= dialog.clientHeight + 1;
+    if ((outside || noRoom) && event.cancelable) event.preventDefault();
+  }
+  document.addEventListener('wheel', keepBackgroundStill, {capture:true,passive:false});
+  document.addEventListener('touchmove', keepBackgroundStill, {capture:true,passive:false});
   close.addEventListener("click", () => dialog.close());
   dialog.addEventListener("click", e => { if (e.target === dialog) dialog.close(); });
-  dialog.addEventListener("close", () => trigger?.focus());
+  dialog.addEventListener("close", () => {
+    trigger?.focus({preventScroll:true});
+    if(savedScroll) window.scrollTo({...savedScroll,behavior:"instant"});
+    savedScroll = null;
+  });
 })();
