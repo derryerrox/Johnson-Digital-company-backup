@@ -150,3 +150,16 @@ html[data-theme="light"] dialog.partner-entry{border-color:transparent;box-shado
 html[data-theme="light"] dialog.partner-entry::after{box-shadow:none;inset:0;border-radius:inherit;}
 @media(max-width:780px){html[data-theme="light"] .primary-nav{border-color:transparent;box-shadow:0 11px 30px #31152222;}html[data-theme="light"] .primary-nav::after{box-shadow:none;inset:0;border-radius:inherit;}}
 .site-header :is(.nav-cta,.menu-toggle),html[data-theme="light"] .site-header :is(.nav-cta,.menu-toggle){border-color:transparent;box-shadow:none;}
+/* True pointer attraction uses independent translate; existing hover/press transforms remain intact. */
+@media(hover:hover) and (pointer:fine){
+ .jd-magnetic:not(.password-visibility){translate:var(--jd-mag-x,0px) var(--jd-mag-y,0px);transition:translate .34s cubic-bezier(.2,.85,.24,1.12),transform .22s,background .2s,color .2s,box-shadow .25s,filter .25s;}
+ .jd-portal-spotlight,.jd-dialog-spotlight{pointer-events:none;opacity:0;transition:opacity .28s;background:radial-gradient(ellipse 205px 160px at var(--jd-light-x,50%) var(--jd-light-y,50%),rgb(201 160 169 / 14%),transparent 80%);z-index:5;}
+ .jd-portal-spotlight{position:fixed;inset:0;}
+ .jd-dialog-spotlight{position:absolute;inset:0;border-radius:inherit;}
+ .jd-portal-spotlight.is-active,.jd-dialog-spotlight.is-active{opacity:1;}
+ html[data-theme="light"] :is(.jd-portal-spotlight,.jd-dialog-spotlight){background:radial-gradient(ellipse 205px 160px at var(--jd-light-x,50%) var(--jd-light-y,50%),rgb(106 41 66 / 9%),transparent 80%);}
+}
+@media(prefers-reduced-motion:reduce),(hover:none),(pointer:coarse){.jd-magnetic{translate:none!important}.jd-portal-spotlight,.jd-dialog-spotlight{display:none!important}}
+/* Control and SVG are concentric even with the portal's broad button styles. */
+.site-header .theme-toggle,.partner-login-page .top .theme-toggle{align-self:center;position:relative;display:grid;place-items:center;box-sizing:border-box;padding:0;line-height:1;vertical-align:middle;}
+.site-header .theme-toggle svg,.partner-login-page .top .theme-toggle svg{grid-area:1/1;place-self:center;display:block;flex:none;margin:0;}

@@ -50,26 +50,52 @@
     button.addEventListener("click", event => switchTheme(event, button));
     const logout = host.querySelector("#logout");
     if (logout) host.insertBefore(button, logout); else host.appendChild(button);
-    // Restrained pointer-only magnet. Inputs are never moved.
-    if (matchMedia("(hover: hover) and (pointer: fine)").matches) {
-      const magnets = [button];
-      if (document.body.classList.contains("partner-login-page")) {
-        magnets.push(...document.querySelectorAll(".login .submit, .login .login-switch"));
-      }
-      magnets.forEach(el => {
-        el.classList.add("jd-magnetic");
-        const reset = () => { el.style.setProperty("--jd-mag-x","0px"); el.style.setProperty("--jd-mag-y","0px"); };
-        el.addEventListener("pointermove", event => {
-          if (event.pointerType !== "mouse" || matchMedia("(prefers-reduced-motion: reduce)").matches || el.disabled) { reset(); return; }
-          const b = el.getBoundingClientRect();
-          el.style.setProperty("--jd-mag-x", Math.max(-3.5, Math.min(3.5,(event.clientX - b.left - b.width/2)*.075)) + "px");
-          el.style.setProperty("--jd-mag-y", Math.max(-2.5, Math.min(2.5,(event.clientY - b.top - b.height/2)*.12)) + "px");
-        }, {passive:true});
-        el.addEventListener("pointerleave", reset);
-        el.addEventListener("pointercancel", reset);
-        el.addEventListener("blur", reset);
-      });
+    // One delegated magnet for actual buttons and CTA links, including dynamically opened dialogs.
+    const fine = matchMedia('(hover: hover) and (pointer: fine)');
+    const reduce = matchMedia('(prefers-reduced-motion: reduce)');
+    const controls = 'button, .button, .text-link, .nav-cta, .industry-card__link, .partner-entry__action, .auth-back, .media-admin-link, [role="button"]';
+    let active = null, motionFrame = 0, pending = null;
+    const clamp = (value, low, high) => Math.max(low, Math.min(high, value));
+    function clearMagnet() {
+      if(active) { active.style.setProperty('--jd-mag-x','0px'); active.style.setProperty('--jd-mag-y','0px'); }
+      active = null;
     }
+    function moveMagnet(event) {
+      if (!fine.matches || reduce.matches || event.pointerType !== 'mouse') { clearMagnet(); return; }
+      const el = event.target instanceof Element && event.target.closest(controls);
+      if (!el || el.disabled || el.matches('[aria-disabled="true"], [hidden], .hero__motion-toggle, .password-visibility')) { clearMagnet(); return; }
+      if (active !== el) { clearMagnet(); active = el; el.classList.add('jd-magnetic'); }
+      const b = el.getBoundingClientRect();
+      // Correct for its current rendered translation, so repeated movement never chases a moving center.
+      const shift = getComputedStyle(el).translate.split(/\s+/).map(Number.parseFloat);
+      const dx = event.clientX - b.left - b.width / 2 + (shift[0] || 0);
+      const dy = event.clientY - b.top - b.height / 2 + (shift[1] || 0);
+      el.style.setProperty('--jd-mag-x',clamp(dx * .23, -9, 9).toFixed(2)+'px');
+      el.style.setProperty('--jd-mag-y',clamp(dy * .32, -6, 6).toFixed(2)+'px');
+    }
+    const portal = document.body.classList.contains('partner-login-page');
+    function lightNode(host, className) {
+      let node = host.querySelector(':scope > .' + className);
+      if (!node) { node = document.createElement('div'); node.className = className; node.setAttribute('aria-hidden','true'); host.append(node); }
+      return node;
+    }
+    const portalLight = portal ? lightNode(document.body, 'jd-portal-spotlight') : null;
+    let dialogLight = null;
+    function clearLights() { portalLight?.classList.remove('is-active'); dialogLight?.classList.remove('is-active'); }
+    function moveLight(event) {
+      if (!fine.matches || reduce.matches || event.pointerType !== 'mouse') { clearLights(); return; }
+      const dialog = document.querySelector('dialog.partner-entry[open]');
+      if (dialog) { dialogLight = lightNode(dialog, 'jd-dialog-spotlight'); const rect = dialog.getBoundingClientRect();
+        dialogLight.style.setProperty('--jd-light-x',event.clientX-rect.left+'px'); dialogLight.style.setProperty('--jd-light-y',event.clientY-rect.top+'px'); dialogLight.classList.add('is-active'); }
+      else dialogLight?.classList.remove('is-active');
+      if(portalLight) { portalLight.style.setProperty('--jd-light-x',event.clientX+'px');portalLight.style.setProperty('--jd-light-y',event.clientY+'px');portalLight.classList.add('is-active'); }
+    }
+    document.addEventListener('pointermove',event=>{pending=event;if(!motionFrame)motionFrame=requestAnimationFrame(()=>{motionFrame=0;moveMagnet(pending);moveLight(pending);});},{passive:true});
+    document.addEventListener('pointerout',event=>{if(!event.relatedTarget){clearMagnet();clearLights();}});
+    document.addEventListener('pointercancel',()=>{clearMagnet();clearLights();});
+    document.addEventListener('focusout',event=>{if(event.target===active)clearMagnet();});
+    window.addEventListener('blur',()=>{clearMagnet();clearLights();});
+    reduce.addEventListener('change',()=>{clearMagnet();clearLights();});
     // A passive boundary hint only; native wheel/touch scrolling stays in control.
     if (document.body.classList.contains("partner-login-page")) {
       const last = new WeakMap();
