@@ -61,4 +61,15 @@ main:has(> .hero), main:has(> .not-found) { padding-top:0; }
 @media(prefers-reduced-motion:reduce) { .jd-spotlight,.hero__video,.hero__motion-toggle { display:none !important; } :is(.button,.nav-cta,.text-link,.industry-card__link,.menu-toggle) { transform:none !important; } }
 @media(scripting:none) { .site-header { position:relative;top:auto;margin-block:.5rem; } main,main:has(>.hero) { padding-top:0; } .hero { padding-top:4rem; } .primary-nav:not(.is-open) { visibility:visible;max-height:none;position:static; } }
 
-.hero__image { background-image:url('assets/hero-agency-poster.jpg'); }
+.hero__image { background-image:url('assets/hero-digital-network-poster.jpg'); }
+
+/* Original digital network loop: preserve the glow and keep the content field quiet. */
+.hero__image,.hero__video { background-position:right center; object-position:right center; }
+.hero__shade { background:linear-gradient(90deg,rgb(31 16 31 / 18%) 0%,rgb(49 21 34 / 5%) 49%,transparent 100%); }
+/* Pause remains keyboard accessible, but is invisible unless focused. */
+.hero__motion-toggle:not(:focus-visible) { clip-path:inset(50%); width:1px; height:1px; padding:0; border:0; overflow:hidden; white-space:nowrap; }
+@media(max-width:780px) {
+ .hero__image {background-position:83% center;}
+ .hero__video {object-position:83% center;}
+ .hero__shade {background:linear-gradient(90deg,rgb(20 9 19 / 47%),rgb(31 16 31 / 27%));}
+}

@@ -1,0 +1,3 @@
+# Digital network hero artwork
+
+Original procedural illustration and animation for Johnson Digital (2026). Drawn with Python, OpenCV and NumPy; encoded using FFmpeg. Hand-simplified globe geometry and symbolic interfaces, charts and social-media symbols illustrate digital marketing concepts; they do not represent actual business performance or imply endorsements. No stock image, footage, music or sound is used. The animation is exactly periodic over 12 seconds at 24 fps.

@@ -1,12 +1,13 @@
-# Partner Portal release checklist
+# Partner Portal release
 
-The public site opens its own animated entry dialog. It only links to a secure portal after the endpoint is configured. It never collects or stores a password. The Edge Function admin page provides sign-in and request-access UI; a new partner verifies email once, then signs in to lodge a pending request. Only the authenticated founder approves or revokes requests; a partner cannot manage other accounts. Pending, revoked, unverified and anonymous accounts cannot use private media routes.
+The public website links to partner.html, a static HTTPS page with animated email/password and request-access views. It calls the verified Johnson Digital Edge Function. Its access token stays in page memory, never localStorage or a URL; reloading requires sign-in. The public footer entry itself never handles credentials. New partners verify email once, sign in to lodge a pending request, and wait for the founder. Only the founder approves/revokes. Pending, revoked, unverified, anonymous and foreign-origin requests are denied.
 
-Do not launch until the dedicated Johnson Digital Supabase project is identified and the project owner agrees to a migration/deployment. Do not use Nayela, FOCUS or another client's project.
-- Apply the existing JD migration if not already applied, then 20261227082100_jd_partner_requests.sql. Confirm RLS, restricted Grants and service-only table access.
-- Verify email confirmation is enabled in Auth and owner account identity is independently confirmed. Set JD_OWNER_USER_ID to the founder's actual Auth user UUID in function secrets (never source-control credentials or set it from a partner's unverified request).
-- Preserve existing contact form settings. The portal additionally needs Supabase-provided URL/anon/service role keys and RATE_LIMIT_SECRET as server-side configuration. Do not put service role keys in config.js.
-- Deploy jd-portal only after review. Check whether the Edge Function host serves its HTML as a document; if it does not, use an approved custom secure HTML host and review cookie/origin handling before releasing. Never bypass browser security restrictions.
-- With owner permission, run an isolated test with a fictional pending account; verify login, denial before approval, owner approval, partner media access, denial of partner review, and immediate revocation. Remove test records. Verify existing public enquiry and publication remain intact.
-- After the exact HTTPS endpoint and end-to-end test are verified, configure mediaAdminUrl in config.js and publish. A blank value keeps the site fail-closed.
-- Local mock only: node --experimental-strip-types --test supabase/functions/jd-portal/portal.test.mjs. No production data or credentials are used. Local tests do not substitute for real deployment validation.
+Project: Johnson Digital nzemmkmlcpadmxlhrsie. Never substitute another customer's project. Two migrations applied after empty-project verification. Auth email confirmation was already enabled; only site URL and redirect allowlist were updated to the partner page. Server-side origin, owner enrollment address and rate limit secret were configured. The deployed jd-portal passed CORS and deny-by-default probes. No owner account created by the assistant.
+
+## Founder enrollment and remaining launch steps
+- With partnerEnrollmentOnly: true, the page allows the confirmed founder email to self-enroll and choose a private password. Other partner signup is blocked by the server until owner commissioning.
+- Founder verifies the account email once. Query only the matching verified auth user UUID through the authorized project. Set JD_OWNER_USER_ID as a function secret. Do not accept a UUID from a public form or put passwords/service keys in the repo. Remove the temporary JD_OWNER_ENROLLMENT_EMAIL secret after commissioning.
+- Founder logs in privately. Confirm acceptance of real owner identity and owner-only controls. Run one approved fictional partner test: pending denied, explicit founder approval, approved media access, partner cannot review, founder revocation, denied access, then cleanup. A mocked test is not a live end-to-end test.
+- Flip partnerEnrollmentOnly:false only after founder commissioning and actual verified behavior. Preserve public enquiry configuration.
+- If email confirmation fails because of mail provider policy, stop and configure an approved delivery path; do not disable confirmation or auto-confirm the real founder.
+- Local test: node --experimental-strip-types --test supabase/functions/jd-portal/portal.test.mjs. Five mocked tests cover owner/partner/pending/anonymous, verified vs unverified login, revocation and foreign-origin/bearer behavior.
