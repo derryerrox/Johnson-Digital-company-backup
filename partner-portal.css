@@ -149,3 +149,36 @@ dialog.partner-entry{overflow-x:hidden;overflow-y:auto;scrollbar-width:thin;scro
 .partner-login-page .login .password-requirement.is-met #password-feedback{color:#d9eddb;}
 .partner-login-page .login .password-requirement.is-met #password-feedback::before{content:"✓ ";font-weight:700;}
 @media(prefers-reduced-motion:reduce){.password-visibility *,.password-requirement__meter span{transition:none!important}}
+
+/* Layered portal glass — gentle ambient reflection, softly bevelled lens and inner shell. */
+.partner-login-page:has(#login-panel:not([hidden]))::before{
+ background:radial-gradient(ellipse at 34% 22%,#6a294254,transparent 34%),radial-gradient(ellipse at 73% 64%,#6a294256,transparent 31%),radial-gradient(ellipse at 57% 35%,#c9a0a912,transparent 24%),linear-gradient(135deg,#100a11,#1b101b 52%,#120c14);
+ background-size:140% 140%;
+}
+.partner-login-page .login.panel{
+ background:linear-gradient(145deg,#f8f2f41a 0%,#c9a0a90a 34%,#1a0e1782 100%);
+ border-color:#e4cedc46;
+ -webkit-backdrop-filter:blur(26px) saturate(144%);backdrop-filter:blur(26px) saturate(144%);
+ box-shadow:0 1px 2px #f8f2f445 inset,0 -1px 0 #c9a0a91e inset,0 28px 85px #10050d84,0 0 72px #6a294224;
+}
+.partner-login-page .login.panel::after{
+ content:"";position:absolute;inset:4px;border-radius:27px;z-index:-1;pointer-events:none;
+ background:radial-gradient(ellipse at 5% 3%,#f8f2f412,transparent 42%),radial-gradient(ellipse at 96% 96%,#c9a0a914,transparent 35%),linear-gradient(165deg,#f8f2f406,transparent 47%,#17081112);
+ box-shadow:0 1px 0 #f8f2f42b inset,0 -1px 1px #c9a0a914 inset;
+}
+.partner-login-page .login .field input{box-shadow:0 1px 3px #10060f36 inset,0 1px 0 #f8f2f409;}
+.partner-login-page #dashboard .panel{
+ background:linear-gradient(150deg,#ffffffc2,#f8f2f4cf 49%,#f2e5eab5);border-color:#d9beca99;
+ -webkit-backdrop-filter:blur(15px);backdrop-filter:blur(15px);box-shadow:0 1px 0 #fff9 inset,0 12px 38px #3115220c;
+}
+dialog.partner-entry{
+ background:linear-gradient(145deg,#3d1d2fbd,#1c0d18cc 65%,#311522bf);
+ border-color:#e4cedc50;-webkit-backdrop-filter:blur(26px) saturate(144%);backdrop-filter:blur(26px) saturate(144%);
+ box-shadow:0 1px 2px #f8f2f44a inset,0 -1px 0 #c9a0a920 inset,0 27px 84px #140711b0,0 0 62px #6a29422a;
+}
+dialog.partner-entry::after{
+ content:"";position:absolute;inset:4px;border-radius:26px;z-index:-1;pointer-events:none;
+ background:radial-gradient(ellipse at 6% 1%,#f8f2f417,transparent 38%),radial-gradient(ellipse at 93% 95%,#c9a0a910,transparent 42%);
+ box-shadow:0 1px 0 #f8f2f42b inset,0 -1px 0 #c9a0a917 inset;
+}
+@media(max-width:480px){.partner-login-page .login.panel::after{border-radius:21px}}

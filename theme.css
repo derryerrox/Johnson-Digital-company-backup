@@ -109,3 +109,28 @@ html[data-theme="light"] .partner-login-page .login .muted:first-of-type:not(.st
  }
 }
 @media(prefers-reduced-motion:reduce){.jd-magnetic{translate:none!important;transition:none!important}}
+/* Light glass has the same nested lens structure, with a porcelain optical tint. */
+html[data-theme="light"] .site-header,html[data-theme="light"] body:has(.hero) .site-header:not(.is-scrolled){
+ background:linear-gradient(145deg,#ffffff69,#f8f2f419 40%,#c9a0a92b),rgb(248 242 244 / 70%);
+ border-color:#f8f2f4a8;
+ box-shadow:0 1px 1px #fff9 inset,0 -1px 0 #c9a0a92f inset,0 12px 36px #31152226,0 0 28px #c9a0a91b;
+}
+html[data-theme="light"] .site-header.is-scrolled{
+ background:linear-gradient(145deg,#ffffff62,transparent 42%,#c9a0a925),rgb(248 242 244 / 77%);
+}
+html[data-theme="light"] .site-header::before{
+ background:radial-gradient(ellipse at 12% 0%,#ffffff80,transparent 30%),linear-gradient(180deg,#ffffff25,transparent 58%,#c9a0a922);
+ box-shadow:0 1px 0 #fff9 inset,0 -1px 1px #c9a0a930 inset;
+}
+html[data-theme="light"] .site-header::after{background:radial-gradient(ellipse at 14% 0%,#ffffff80,transparent 21%),radial-gradient(ellipse at 92% 100%,#c9a0a93c,transparent 28%);box-shadow:0 1px 2px #fff4 inset}
+html[data-theme="light"] .site-header .jd-nav-indicator{background:linear-gradient(160deg,#ffffff70,#c9a0a93f);border-color:#6a29421f;box-shadow:0 1px 0 #fff7 inset,0 3px 8px #3115220b;}
+html[data-theme="light"] .partner-login-page .login.panel{
+ background:linear-gradient(145deg,#ffffffb0,#f8f2f486 45%,#e5cbd780);border-color:#ffffffd9;box-shadow:0 1px 1px #fff inset,0 -1px 0 #c9a0a92b inset,0 24px 76px #6a294223,0 0 60px #ffffff30;
+}
+html[data-theme="light"] .partner-login-page .login.panel::after{background:radial-gradient(ellipse at 4% 0%,#ffffff80,transparent 39%),radial-gradient(ellipse at 96% 96%,#c9a0a91c,transparent 36%);box-shadow:0 1px 0 #fff8 inset,0 -1px 0 #c9a0a92b inset;}
+html[data-theme="light"] dialog.partner-entry{background:linear-gradient(145deg,#f8f2f4db,#f0dfe7d1);border-color:#ffffffdb;box-shadow:0 1px 0 #fff inset,0 -1px 0 #c9a0a922 inset,0 24px 68px #31152234;}
+html[data-theme="light"] dialog.partner-entry::after{background:radial-gradient(ellipse at 8% 0%,#ffffff99,transparent 45%),radial-gradient(ellipse at 91% 97%,#c9a0a91c,transparent 39%);box-shadow:0 1px 0 #fff9 inset;}
+@media(max-width:780px){
+ html[data-theme="light"] .primary-nav{background:linear-gradient(145deg,#ffffff6e,transparent 52%),rgb(248 242 244 / 91%);box-shadow:0 1px 0 #fff8 inset,0 11px 30px #31152222;}
+ html[data-theme="light"] .primary-nav::after{background:linear-gradient(155deg,#ffffff28,transparent 62%);box-shadow:0 1px 0 #fff8 inset;}
+}
