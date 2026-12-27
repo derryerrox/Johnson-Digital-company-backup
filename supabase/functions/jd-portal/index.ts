@@ -30,6 +30,7 @@ interface PortalImage {
 
 interface AdminSession {
   email: string;
+  role: "owner" | "partner";
   setCookies: string[];
 }
 
@@ -65,19 +66,31 @@ function configured(): boolean {
     Deno.env.get("RESEND_API_KEY") &&
     Deno.env.get("EMAIL_FROM") &&
     Deno.env.get("TURNSTILE_SECRET_KEY") &&
-    Deno.env.get("RATE_LIMIT_SECRET") &&
-    Deno.env.get("ADMIN_EMAILS")
+    Deno.env.get("RATE_LIMIT_SECRET")
   );
 }
 
-function isAllowedAdmin(email: string): boolean {
-  const admins = (Deno.env.get("ADMIN_EMAILS") ?? "")
-    .split(",")
-    .map((item) => item.trim().toLowerCase())
-    .filter(Boolean);
-  return admins.includes(email.toLowerCase());
+const ownerUserId = Deno.env.get("JD_OWNER_USER_ID") ?? "";
+interface VerifiedUser { id: string; email: string }
+function isOwner(user: VerifiedUser): boolean {
+  return Boolean(ownerUserId && user.id === ownerUserId);
 }
-
+async function roleFor(user: VerifiedUser): Promise<"owner" | "partner" | null> {
+  if (!/^[0-9a-f-]{36}$/i.test(ownerUserId)) return null;
+  if (isOwner(user)) return "owner";
+  const response = await serviceRequest(`/rest/v1/jd_partner_requests?select=status,email&user_id=eq.${encodeURIComponent(user.id)}`);
+  if (!response.ok) return null;
+  const rows = await response.json() as Array<{status: string; email: string}>;
+  return rows.length === 1 && rows[0].status === "approved" &&
+    rows[0].email.toLowerCase() === user.email.toLowerCase() ? "partner" : null;
+}
+async function requestAccess(user: VerifiedUser): Promise<void> {
+  const response = await serviceRequest("/rest/v1/jd_partner_requests?on_conflict=user_id", {
+    method: "POST", headers: { Prefer: "resolution=ignore-duplicates,return=minimal" },
+    body: JSON.stringify({ user_id:user.id, email:user.email.toLowerCase() })
+  });
+  if (!response.ok) throw new Error("Access request could not be registered.");
+}
 async function readJson(request: Request, maxBytes: number): Promise<Record<string, unknown> | null> {
   const declaredLength = Number(request.headers.get("Content-Length") ?? "0");
   if (declaredLength > maxBytes) return null;
@@ -127,15 +140,15 @@ function clearSessionCookies(): string[] {
   ];
 }
 
-async function authUser(accessToken: string): Promise<{ email: string } | null> {
+async function authUser(accessToken: string): Promise<VerifiedUser | null> {
   const response = await fetch(`${supabaseUrl}/auth/v1/user`, {
     headers: { "apikey": anonKey, "Authorization": `Bearer ${accessToken}` },
     signal: AbortSignal.timeout(10000)
   });
   if (!response.ok) return null;
   const user: unknown = await response.json();
-  if (!user || typeof user !== "object" || !("email" in user) || typeof user.email !== "string") return null;
-  return { email: user.email };
+  if (!user || typeof user !== "object" || !("email" in user) || typeof user.email !== "string" || !("id" in user) || typeof user.id !== "string" || !("email_confirmed_at" in user) || !user.email_confirmed_at) return null;
+  return { id: user.id, email: user.email };
 }
 
 async function refreshSession(refreshToken: string): Promise<{ access_token: string; refresh_token: string; expires_in: number } | null> {
@@ -158,16 +171,18 @@ async function requireAdmin(request: Request): Promise<AdminSession | null> {
   const accessToken = cookies.get("jd_admin_access");
   if (accessToken) {
     const user = await authUser(accessToken);
-    if (user && isAllowedAdmin(user.email)) return { email: user.email, setCookies: [] };
+    const role = user && await roleFor(user);
+    if (user && role) return { email: user.email, role, setCookies: [] };
   }
   const refreshToken = cookies.get("jd_admin_refresh");
   if (!refreshToken) return null;
   const refreshed = await refreshSession(refreshToken);
   if (!refreshed) return null;
   const user = await authUser(refreshed.access_token);
-  if (!user || !isAllowedAdmin(user.email)) return null;
+  const role = user && await roleFor(user);
+  if (!user || !role) return null;
   return {
-    email: user.email,
+    email: user.email, role,
     setCookies: [
       sessionCookie("jd_admin_access", refreshed.access_token, Math.min(refreshed.expires_in, 3600)),
       sessionCookie("jd_admin_refresh", refreshed.refresh_token, 60 * 60 * 24 * 30)
@@ -176,7 +191,8 @@ async function requireAdmin(request: Request): Promise<AdminSession | null> {
 }
 
 function validAdminOrigin(request: Request): boolean {
-  return request.headers.get("Origin") === functionOrigin;
+  const origin = request.headers.get("Origin");
+  return origin === functionOrigin || (request.method === "GET" && !origin && request.headers.get("Sec-Fetch-Site") === "same-origin");
 }
 
 async function serviceRequest(path: string, init: RequestInit = {}): Promise<Response> {
@@ -343,6 +359,7 @@ async function sendContactEmail(body: Record<string, unknown>, request: Request)
 
 async function login(request: Request): Promise<Response> {
   const headers = responseHeaders(request);
+  if (!/^[0-9a-f-]{36}$/i.test(ownerUserId)) return jsonResponse({error:"Partner access is not configured yet."},503,headers);
   const body = await readJson(request, 4096);
   if (!body) return jsonResponse({ error: "Invalid sign-in request." }, 400, headers);
   const email = stringField(body, "email", 254);
@@ -368,14 +385,60 @@ async function login(request: Request): Promise<Response> {
   if (!result || typeof result !== "object" || !("access_token" in result) || !("refresh_token" in result) || !("user" in result)) {
     return jsonResponse({ error: "Sign-in returned an invalid response." }, 502, headers);
   }
-  const user = result.user as { email?: unknown };
-  if (typeof user.email !== "string" || !isAllowedAdmin(user.email)) {
-    return jsonResponse({ error: "This account is not authorized to manage website media." }, 403, headers);
+  if (typeof result.access_token !== "string" || typeof result.refresh_token !== "string") {
+    return jsonResponse({ error: "Invalid authentication response." }, 502, headers);
+  }
+  const user=await authUser(result.access_token);
+  if (!user) return jsonResponse({error:"Verify your account email before requesting access."},403,headers);
+  if (!/^[0-9a-f-]{36}$/i.test(ownerUserId)) return jsonResponse({error:"Partner access is not configured yet."},503,headers);
+  const role=await roleFor(user);
+  if (!role) {
+    await requestAccess(user);
+    return jsonResponse({error:"Access is not approved. The founder must review your request."},403,headers);
   }
   const expiresIn = "expires_in" in result && typeof result.expires_in === "number" ? result.expires_in : 3600;
   headers.append("Set-Cookie", sessionCookie("jd_admin_access", String(result.access_token), Math.min(expiresIn, 3600)));
   headers.append("Set-Cookie", sessionCookie("jd_admin_refresh", String(result.refresh_token), 60 * 60 * 24 * 30));
-  return jsonResponse({ success: true, email: user.email }, 200, headers);
+  return jsonResponse({ success: true, email: user.email, role }, 200, headers);
+}
+
+async function createAccount(request: Request): Promise<Response> {
+  const headers=responseHeaders(request);
+  const body=await readJson(request,4096);
+  const email=body && stringField(body,"email",254);
+  const password=body && typeof body.password === "string" ? body.password : "";
+  if (!/^[0-9a-f-]{36}$/i.test(ownerUserId)) return jsonResponse({error:"Partner access is not configured yet."},503,headers);
+  if (!email || !/^[^\s@<>]+@[^\s@<>]+\.[^\s@<>]{2,}$/.test(email) || password.length<12 || password.length>256) return jsonResponse({error:"Enter an email and password of at least 12 characters."},400,headers);
+  const limits=await Promise.all([consumeRateLimit(request,`signup-email:${email.toLowerCase()}`,3,3600),consumeRateLimit(request,`signup-source:${clientIp(request)}`,8,3600)]);
+  if (limits.some(x=>!x)) return jsonResponse({error:"Please try again later."},429,headers);
+  const response=await fetch(`${supabaseUrl}/auth/v1/signup`,{
+    method:"POST",headers:{"apikey":anonKey,"Content-Type":"application/json"},
+    body:JSON.stringify({email,password}),signal:AbortSignal.timeout(10000)
+  });
+  if (!response.ok && response.status>=500) return jsonResponse({error:"Account service unavailable."},503,headers);
+  // Avoid exposing whether an account already exists; never return auth tokens.
+  return jsonResponse({success:true,message:"If eligible, an email will be sent. Verify your email, then sign in to request founder approval."},200,headers);
+}
+async function reviewPartners(request: Request, session: AdminSession): Promise<Response> {
+  const headers=responseHeaders(request,session.setCookies);
+  if (session.role !== "owner") return jsonResponse({error:"Only the founder may review access."},403,headers);
+  if (request.method === "GET") {
+    const response=await serviceRequest("/rest/v1/jd_partner_requests?select=user_id,email,status,requested_at,reviewed_at&order=requested_at.desc");
+    if (!response.ok) throw new Error("Partner list unavailable.");
+    return jsonResponse({partners:await response.json()},200,headers);
+  }
+  const body=await readJson(request,4096);
+  const id=body && stringField(body,"user_id",36);
+  const status=body && body.status;
+  if (!id || !/^[0-9a-f-]{36}$/i.test(id) || id===ownerUserId || (status!=="approved" && status!=="revoked")) return jsonResponse({error:"Invalid review request."},400,headers);
+  const response=await serviceRequest(`/rest/v1/jd_partner_requests?user_id=eq.${encodeURIComponent(id)}`,{
+    method:"PATCH",headers:{Prefer:"return=representation"},
+    body:JSON.stringify({status,reviewed_at:new Date().toISOString(),reviewed_by:ownerUserId})
+  });
+  if (!response.ok) throw new Error("Partner review failed.");
+  const rows=await response.json() as unknown[];
+  if(rows.length!==1)return jsonResponse({error:"Request not found."},404,headers);
+  return jsonResponse({success:true},200,headers);
 }
 
 async function uploadImage(request: Request): Promise<Response> {
@@ -526,14 +589,16 @@ Deno.serve(async (request: Request): Promise<Response> => {
   const headers = responseHeaders(request);
 
   if (request.method === "OPTIONS") return new Response(null, { status: 204, headers });
-  if (!configured()) return jsonResponse({ error: "The website service is not configured yet." }, 503, headers);
+
 
   try {
     if (request.method === "GET" && url.searchParams.get("page") === "admin") {
       return adminPageResponse(request);
     }
 
+    if (!supabaseUrl || !anonKey || !serviceRoleKey) return jsonResponse({error:"The website service is not configured yet."},503,headers);
     if (action === "contact" && request.method === "POST") {
+      if (!configured()) return jsonResponse({error:"The enquiry service is not configured yet."},503,headers);
       if (request.headers.get("Origin") !== appOrigin) return jsonResponse({ error: "Origin is not allowed." }, 403, headers);
       const body = await readJson(request, 12 * 1024);
       if (!body) return jsonResponse({ error: "Invalid enquiry request." }, 400, headers);
@@ -552,6 +617,16 @@ Deno.serve(async (request: Request): Promise<Response> => {
       }, 200, headers);
     }
 
+    if (action === "signup" && request.method === "POST") {
+      if (!validAdminOrigin(request)) return jsonResponse({error:"Origin is not allowed."},403,headers);
+      return await createAccount(request);
+    }
+    if (action === "partner-review" && ["GET","POST"].includes(request.method)) {
+      if (!validAdminOrigin(request)) return jsonResponse({error:"Origin is not allowed."},403,headers);
+      const session=await requireAdmin(request);
+      if (!session) return jsonResponse({error:"Sign in to manage access."},401,headers);
+      return await reviewPartners(request, session);
+    }
     if (action === "login" && request.method === "POST") {
       if (!validAdminOrigin(request)) return jsonResponse({ error: "Origin is not allowed." }, 403, headers);
       return await login(request);
@@ -564,7 +639,7 @@ Deno.serve(async (request: Request): Promise<Response> => {
       if (!validAdminOrigin(request)) return jsonResponse({ error: "Origin is not allowed." }, 403, headers);
       const session = await requireAdmin(request);
       if (!session) return jsonResponse({ error: "Sign in to manage website images." }, 401, headers);
-      return jsonResponse({ email: session.email }, 200, responseHeaders(request, session.setCookies));
+      return jsonResponse({ email: session.email, role: session.role }, 200, responseHeaders(request, session.setCookies));
     }
     if (action === "admin-images" && request.method === "GET") {
       if (!validAdminOrigin(request)) return jsonResponse({ error: "Origin is not allowed." }, 403, headers);

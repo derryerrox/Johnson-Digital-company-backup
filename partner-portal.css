@@ -1,0 +1,16 @@
+dialog.partner-entry{position:fixed;inset:0;margin:auto;width:min(92vw,440px);max-height:92vh;overflow:auto;padding:3rem 2rem 2rem;text-align:center;border:1px solid rgba(248,242,244,.25);border-radius:30px;background:linear-gradient(155deg,#faf3f6,#e9d5dc);color:#311522;box-shadow:0 25px 90px #200b1c80;isolation:isolate;font:inherit}
+.partner-entry[open]{animation:partnerEnter .45s cubic-bezier(.16,1,.3,1) both}
+.partner-entry::backdrop{background:#26121ec4;backdrop-filter:blur(12px)}
+.partner-entry__halo{position:absolute;width:220px;height:220px;border-radius:50%;background:#c9a0a987;filter:blur(55px);z-index:-1;right:-70px;top:-60px}
+.partner-entry__close{position:absolute;right:1rem;top:1rem;border:0;background:#6a294213;color:#311522;width:2.2rem;height:2.2rem;border-radius:50%;font-size:1.5rem;cursor:pointer;transition:transform .2s,background .2s}
+.partner-entry__close:hover{transform:rotate(90deg);background:#6a294230}
+.partner-entry__badge{display:block;letter-spacing:.22em;font-size:.7rem;font-weight:600}
+.partner-entry__icon{display:grid;place-items:center;width:64px;height:64px;background:#6a2942;color:#f8f2f4;border-radius:24px;margin:1.4rem auto;box-shadow:0 10px 30px #6a294239;animation:partnerIcon .5s .1s both}
+.partner-entry__icon svg{width:31px;height:31px}.partner-entry h2{font-size:clamp(1.9rem,6vw,2.6rem);line-height:1.12;margin:0 0 .6rem;color:#311522}
+.partner-entry__description,.partner-entry__availability,.partner-entry__note{font-size:.92rem;line-height:1.55;color:#502b3b}
+.partner-entry__availability{padding:.85rem;background:#fff7;border-radius:14px}
+.partner-entry__action{display:flex;align-items:center;justify-content:center;gap:.8rem;padding:.9rem 1.2rem;border-radius:99px;color:#fff!important;background:#6a2942;transition:transform .18s,background .18s;text-decoration:none!important}
+.partner-entry__action:hover{background:#311522;transform:translateY(-2px)}.partner-entry__action:active{transform:scale(.97)}
+.partner-entry [hidden]{display:none!important}.partner-entry :focus-visible{outline:3px solid #6a2942;outline-offset:3px}
+@keyframes partnerEnter{from{opacity:0;transform:translateY(24px) scale(.96)}to{opacity:1;transform:none}}@keyframes partnerIcon{from{opacity:0;transform:scale(.72) rotate(-12deg)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.partner-entry,.partner-entry *{animation:none!important;transition:none!important}}

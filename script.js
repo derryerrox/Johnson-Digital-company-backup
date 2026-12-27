@@ -90,21 +90,15 @@
     return endpoint;
   };
 
-  const mediaAdminLink = document.querySelector(".media-admin-link");
-  if (config.mediaAdminUrl) {
-    try {
-      const adminUrl = new URL(config.mediaAdminUrl);
-      if (adminUrl.protocol !== "https:") throw new Error("The media admin URL must use HTTPS.");
-      adminUrl.searchParams.set("page", "admin");
-      adminUrl.searchParams.delete("action");
-      mediaAdminLink.href = adminUrl.href;
-      mediaAdminLink.target = "_blank";
-      mediaAdminLink.rel = "noopener noreferrer";
-      mediaAdminLink.hidden = false;
-    } catch (error) {
-      console.error("Configure a valid HTTPS media admin URL.", error);
-    }
-  }
+  // A public entry point never handles passwords; secure sign-in stays on the portal origin.
+  const partnerStyle = document.createElement("link");
+  partnerStyle.rel = "stylesheet";
+  partnerStyle.href = "partner-portal.css";
+  document.head.append(partnerStyle);
+  const partnerScript = document.createElement("script");
+  partnerScript.src = "partner-portal.js";
+  partnerScript.defer = true;
+  document.head.append(partnerScript);
 
   const revealItems = document.querySelectorAll(".reveal");
   if ("IntersectionObserver" in window && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {

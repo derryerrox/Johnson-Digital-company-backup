@@ -4,25 +4,25 @@ export const adminPage = String.raw`<!doctype html>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#171717">
-  <title>Media library — JOHNSON DIGITAL</title>
+  <title>Partner Portal - JOHNSON DIGITAL</title>
   <style>
     :root{color-scheme:light;--ink:#171717;--espresso:#302a24;--gold:#b08d57;--champagne:#d6b779;--ivory:#f5f0e7;--sand:#e9ddc8;--taupe:#a89b88;font:15px/1.55 "Segoe UI",Arial,sans-serif}
     *{box-sizing:border-box}body{margin:0;background:var(--ivory);color:var(--ink)}button,input,select{font:inherit}button{cursor:pointer}.shell{max-width:1180px;margin:auto;padding:2rem clamp(1rem,4vw,3rem) 4rem}.top{display:flex;justify-content:space-between;align-items:center;padding-bottom:1.2rem;border-bottom:1px solid #d5ccbd}.brand{color:var(--ink);font-weight:700;letter-spacing:.16em}.brand span{display:block;color:#786f63;font-size:.62rem;letter-spacing:.4em}.top button,.submit{border:1px solid var(--ink);padding:.65rem 1rem;background:var(--ink);color:var(--ivory)}h1{margin:2.5rem 0 .4rem;font:500 clamp(2.2rem,6vw,4rem)/1.1 Georgia,serif}h2{font:500 1.5rem Georgia,serif}p{color:#625a4f}.muted{color:#776d5f;font-size:.78rem}.panel{margin-top:1.5rem;padding:clamp(1rem,3vw,2rem);border:1px solid #d5ccbd;background:#faf7f0}.login{max-width:460px;margin:12vh auto}.login form,.editor{display:grid;gap:1rem}.field{display:grid;gap:.35rem;font-size:.78rem;font-weight:600}.field input,.field select{min-height:2.8rem;padding:.65rem;border:1px solid #c9beac;background:#fff}.toolbar{display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap}.layout{display:grid;grid-template-columns:minmax(260px,.75fr) 1.25fr;gap:1.5rem;align-items:start}.drop{display:grid;min-height:145px;place-items:center;padding:1.2rem;border:1px dashed var(--gold);background:#f5f0e7;text-align:center;cursor:pointer}.drop.is-over{background:var(--sand)}.drop input{max-width:100%}.preview{display:flex;gap:.5rem;flex-wrap:wrap}.preview img{width:72px;height:64px;object-fit:cover}.items{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem;margin-top:1rem}.card{overflow:hidden;border:1px solid #d5ccbd;background:#fff}.card img{display:block;width:100%;height:180px;object-fit:cover;background:#ddd}.card__body{padding:.8rem}.card__body h3{margin:0 0 .2rem;font-size:.95rem}.card__body p{margin:.25rem 0;font-size:.72rem}.card__actions{display:flex;gap:.5rem;margin-top:.7rem}.card__actions button,.secondary{padding:.45rem .7rem;border:1px solid #a89b88;background:transparent;color:var(--ink);font-size:.72rem}.danger{border-color:#9c4a3e!important;color:#812f26!important}.row{display:grid;grid-template-columns:1fr 1fr;gap:.7rem}.publish{display:flex;align-items:center;gap:.6rem;font-size:.76rem}.publish input{accent-color:var(--gold)}.status{min-height:1.4rem;margin:0;color:#564b3a;font-size:.78rem}.status[data-error=true]{color:#8b332c}.status[data-success=true]{color:#355a3b}.notice{padding:.8rem 1rem;border-left:2px solid var(--gold);background:#f5f0e7;font-size:.76rem}.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
     @media(max-width:760px){.layout{grid-template-columns:1fr}.items{grid-template-columns:1fr 1fr}.card img{height:140px}}
     @media(max-width:460px){.items,.row{grid-template-columns:1fr}.top{align-items:flex-start}.shell{padding-top:1rem}}
-  </style>
+  [hidden]{display:none!important}:root{--ink:#311522;--espresso:#311522;--gold:#6a2942;--champagne:#c9a0a9;--ivory:#f8f2f4;--sand:#eddde4;--taupe:#9c6c7f}body{background:radial-gradient(ellipse at 50% 10%,#e8cbd6,transparent 60%),#f8f2f4}.panel{border-radius:24px;border:1px solid #d9beca;background:#fff9;box-shadow:0 14px 45px #31152212}.login{margin:7vh auto;width:min(92%,460px);padding:clamp(1.3rem,4vw,2.6rem);backdrop-filter:blur(15px);animation:enter .5s cubic-bezier(.16,1,.3,1) both}.login h1{margin:.6rem 0;font-size:clamp(2rem,6vw,3.2rem)}.login-icon{display:grid;place-items:center;width:60px;height:60px;border-radius:22px;background:#6a2942;color:#f8f2f4;box-shadow:0 8px 25px #6a29423a;transition:transform .3s}.login-icon svg{height:30px;width:30px}.login[data-mode=signup] .login-icon{transform:rotate(-10deg)}.login-form-transition{animation:panelSlide .35s cubic-bezier(.16,1,.3,1) both}.field input,.field select{border-radius:14px;border-color:#cfafbe}.field input:focus,.field select:focus{outline:2px solid #6a2942;outline-offset:2px}.submit,.top button,.secondary{border-radius:99px;transition:transform .18s,background .18s;background:#6a2942;color:#fff;border-color:#6a2942}.submit:active,.top button:active,.secondary:active{transform:scale(.97)}.login-switch{border:0;background:none;color:#6a2942;font-weight:600;padding:.6rem;cursor:pointer;text-decoration:underline}.login-switch:focus-visible,button:focus-visible{outline:2px solid #6a2942;outline-offset:3px}.partner-review-list{display:grid;gap:.75rem}.partner-row{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.6rem;padding:.8rem;background:#f8f2f4;border-radius:14px}.partner-row p{overflow-wrap:anywhere;margin:0}.card{border-radius:18px;border-color:#d9beca}.notice{border-radius:12px;background:#f8f2f4}@keyframes enter{from{opacity:0;transform:translateY(24px) scale(.96)}to{opacity:1;transform:none}}@keyframes panelSlide{from{opacity:0;transform:translateX(15px)}to{opacity:1;transform:none}}@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}</style>
 </head>
 <body>
   <main class="shell">
-    <header class="top"><a class="brand" href="#" aria-label="JOHNSON DIGITAL media library">JOHNSON DIGITAL<span>MEDIA LIBRARY</span></a><button id="logout" type="button" hidden>Sign out</button></header>
+    <header class="top"><a class="brand" href="#" aria-label="JOHNSON DIGITAL media library">JOHNSON DIGITAL<span>PARTNER PORTAL</span></a><button id="logout" type="button" hidden>Sign out</button></header>
     <section class="login panel" id="login-panel">
-      <p class="muted">PRIVATE ADMINISTRATION</p><h1>Sign in</h1><p>Use an administrator account enabled for this project.</p>
-      <form id="login-form"><label class="field">Email<input name="email" type="email" autocomplete="username" required maxlength="254"></label><label class="field">Password<input name="password" type="password" autocomplete="current-password" required maxlength="256"></label><button class="submit" type="submit">Sign in securely</button><p class="status" id="login-status" role="status" aria-live="polite"></p></form>
-      <p class="muted">Administrator access is restricted by the server-side email allowlist.</p>
+      <div class="login-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="5" y="10" width="14" height="11" rx="4"/><path d="M8 10V7a4 4 0 0 1 8 0v3M12 14v3"/></svg></div><p class="muted">PARTNER PORTAL</p><h1 id="login-title">Welcome back</h1><p id="login-description">Sign in using your approved account. New partner requests require founder approval.</p>
+      <form id="login-form"><label class="field">Email<input name="email" type="email" autocomplete="username" required maxlength="254"></label><label class="field">Password<input name="password" type="password" autocomplete="current-password" required maxlength="256"></label><button class="submit" id="login-submit" type="submit">Sign in securely</button><p class="status" id="login-status" role="status" aria-live="polite"></p></form>
+      <button class="login-switch" id="login-switch" type="button">Request partner access</button><p class="muted">New accounts may need a one-time email verification.</p>
     </section>
-    <section id="dashboard" hidden>
+    <section id="dashboard" hidden><section class="panel" id="partner-review" hidden><h2>Partner requests</h2><p>Only the founder can approve or revoke access.</p><p id="partner-status" role="status"></p><div class="partner-review-list" id="partner-list"></div></section>
       <h1>Image library</h1><p>Upload, replace and organize site photography. Uploaded image files are compressed in your browser when possible and stored in the project's private-write, public-read image bucket.</p>
-      <div class="notice">Images marked Published appear on the website. Admin changes require a signed-in allowlisted account. Do not upload sensitive or private photographs.</div>
+      <div class="notice">Images marked Published appear on the website. Admin changes require an approved, signed-in account. Do not upload sensitive or private photographs.</div>
       <div class="layout">
         <form class="editor panel" id="image-form">
           <h2 id="editor-title">Add images</h2>
@@ -61,8 +61,24 @@ export const adminPage = String.raw`<!doctype html>
       return fetch(url,settings).then(function(response){return response.json().then(function(data){if(!response.ok){throw new Error(data.error||'Request failed.');}return data;});});
     }
     function setStatus(element,message,error){element.textContent=message;element.dataset.error=error?'true':'false';element.dataset.success=error?'false':'true';}
-    function openDashboard(){
+    function openDashboard(data){
       loginPanel.hidden=true;dashboard.hidden=false;logout.hidden=false;loadImages();
+      var review=document.getElementById('partner-review');review.hidden=!data||data.role!=='owner';
+      if(!review.hidden) loadPartners();
+    }
+    function loadPartners(){
+      var list=document.getElementById('partner-list'),status=document.getElementById('partner-status');
+      api('partner-review').then(function(data){
+        list.replaceChildren();
+        (data.partners||[]).forEach(function(row){
+          var item=document.createElement('div');item.className='partner-row';
+          var label=document.createElement('p');label.textContent=row.email+' - '+row.status;item.appendChild(label);
+          var btn=document.createElement('button');btn.type='button';btn.className='secondary';btn.textContent=row.status==='approved'?'Revoke access':'Approve access';
+          btn.addEventListener('click',function(){var decision=row.status==='approved'?'revoked':'approved';if(!confirm((decision==='approved'?'Approve':'Revoke')+' access for '+row.email+'?'))return;btn.disabled=true;api('partner-review',{method:'POST',body:JSON.stringify({user_id:row.user_id,status:decision})}).then(loadPartners).catch(function(error){setStatus(status,error.message,true);btn.disabled=false;});});
+          item.appendChild(btn);list.appendChild(item);
+        });
+        setStatus(status,(data.partners||[]).length?'Review access requests above.':'No partner requests yet.',false);
+      }).catch(function(error){setStatus(status,error.message,true);});
     }
     function closeDashboard(){
       dashboard.hidden=true;logout.hidden=true;loginPanel.hidden=false;
@@ -115,10 +131,24 @@ export const adminPage = String.raw`<!doctype html>
       }catch(error){console.warn('Browser image optimization was skipped.',error);}
       return file;
     }
-    document.getElementById('login-form').addEventListener('submit',function(event){
-      event.preventDefault();var form=new FormData(event.currentTarget);var status=document.getElementById('login-status');
-      api('login',{method:'POST',body:JSON.stringify({email:form.get('email'),password:form.get('password')})})
-      .then(openDashboard).catch(function(error){setStatus(status,error.message,true);});
+    var signup=false;
+    var loginForm=document.getElementById('login-form');
+    var modeSwitch=document.getElementById('login-switch');
+    function setLoginMode(mode){
+      signup=mode;loginPanel.dataset.mode=mode?'signup':'login';loginForm.classList.remove('login-form-transition');void loginForm.offsetWidth;loginForm.classList.add('login-form-transition');
+      document.getElementById('login-title').textContent=mode?'Join the portal':'Welcome back';
+      document.getElementById('login-description').textContent=mode?'Create a verified account, then sign in to request founder approval.':'Sign in using your approved account. New partner requests require founder approval.';
+      document.getElementById('login-submit').textContent=mode?'Create account':'Sign in securely';
+      modeSwitch.textContent=mode?'Back to sign in':'Request partner access';
+      var password=loginForm.elements.password;password.autocomplete=mode?'new-password':'current-password';password.minLength=mode?12:1;password.value='';
+      loginForm.elements.email.focus();
+    }
+    modeSwitch.addEventListener('click',function(){setLoginMode(!signup);});
+    loginForm.addEventListener('submit',function(event){
+      event.preventDefault();var form=new FormData(event.currentTarget);var status=document.getElementById('login-status'),submit=document.getElementById('login-submit');submit.disabled=true;
+      var creating=signup;
+      api(creating?'signup':'login',{method:'POST',body:JSON.stringify({email:form.get('email'),password:form.get('password')})})
+        .then(function(data){loginForm.elements.password.value='';if(creating){setLoginMode(false);setStatus(status,data.message,false);}else openDashboard(data);}).catch(function(error){setStatus(status,error.message,true);loginForm.elements.password.value='';}).finally(function(){submit.disabled=false;});
     });
     logout.addEventListener('click',function(){api('logout',{method:'POST',body:JSON.stringify({})}).finally(closeDashboard);});
     document.getElementById('refresh').addEventListener('click',loadImages);
