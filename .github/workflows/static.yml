@@ -37,7 +37,7 @@ jobs:
         run: |
           python3 sync_layout.py
           mkdir _site
-          cp -R assets index.html about.html services.html industries.html work.html insights.html contact.html 404.html privacy.html config.js script.js styles.css motion.css motion.js partner-portal.css partner-portal.js partner.html site-content.js text-cms.js text-cms.css _site/
+          cp -R assets index.html about.html services.html industries.html work.html insights.html contact.html 404.html privacy.html config.js script.js styles.css motion.css motion.js partner-portal.css partner-portal.js partner.html site-content.js text-cms.js text-cms.css theme.css theme.js _site/
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v5
         with:

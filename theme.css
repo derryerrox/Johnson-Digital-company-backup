@@ -1,0 +1,111 @@
+/* Optional Porcelain & Rose theme — Johnson Digital */
+.theme-toggle {
+ flex:0 0 42px;display:grid;place-items:center;width:42px;height:42px;min-width:42px;padding:0;border-radius:50%;
+ border:1px solid rgb(201 160 169 / 39%);color:#f8f2f4;background:rgb(248 242 244 / 7%);cursor:pointer;
+ transition:transform .25s cubic-bezier(.22,.8,.2,1),background .25s,color .25s,border .25s;position:relative;
+}
+.theme-toggle:hover {background:rgb(201 160 169 / 22%);transform:scale(1.04)}
+.theme-toggle:active {transform:scale(.93)}
+.theme-toggle:focus-visible {outline:2px solid #c9a0a9;outline-offset:3px}
+.theme-toggle svg {width:20px;height:20px;stroke:currentColor;stroke-width:1.65;fill:none;stroke-linecap:round;stroke-linejoin:round;transition:transform .35s,opacity .25s;}
+.theme-toggle .theme-icon-light,.theme-toggle .theme-icon-dark {grid-area:1/1}
+.theme-toggle .theme-icon-dark {opacity:0;transform:rotate(-65deg) scale(.6)}
+html[data-theme="light"] .theme-toggle .theme-icon-light {opacity:0;transform:rotate(65deg) scale(.6)}
+html[data-theme="light"] .theme-toggle .theme-icon-dark {opacity:1;transform:rotate(0) scale(1)}
+.site-header .primary-nav {margin-left:auto}
+.site-header .theme-toggle {margin-left:.7rem}
+.partner-login-page .top .theme-toggle {margin-left:auto}
+.partner-login-page .top #logout:not([hidden]) {margin-left:.7rem}
+.partner-login-page:has(#login-panel[hidden]) .theme-toggle {color:#311522;border-color:#c9a0a9;background:#f8f2f4}
+@media(min-width:781px) and (max-width:950px){.site-header .primary-nav {gap:clamp(.08rem,.4vw,.45rem)}.site-header .primary-nav>a{padding-inline:.42rem}.site-header .theme-toggle{margin-left:.3rem;min-width:36px;width:36px;height:36px;flex-basis:36px}}
+@media(max-width:780px){.site-header .primary-nav{margin-left:0}.site-header .wordmark{order:1}.site-header .theme-toggle{order:2;margin-left:auto;margin-right:.45rem;width:39px;height:39px;min-width:39px;flex-basis:39px}.site-header .menu-toggle{order:3}.partner-login-page .top .theme-toggle{width:40px;height:40px;min-width:40px;flex-basis:40px}}
+/* The existing video stays cinematic. Everything else takes the approved light palette. */
+html[data-theme="light"] body:not(.partner-login-page){background:#f8f2f4;color:#311522}
+html[data-theme="light"] .site-header,html[data-theme="light"] .site-header.is-scrolled {
+ color:#311522;background:linear-gradient(125deg,#fff9,#f8f2f429 36%,#c9a0a92a),rgb(248 242 244 / 81%);
+ border-color:rgb(106 41 66 / 18%);box-shadow:0 1px 0 #fff8 inset,0 10px 38px rgb(49 21 34 / 17%);
+}
+html[data-theme="light"] .site-header.is-scrolled {background:rgb(248 242 244 / 88%)}
+html[data-theme="light"] .site-header .wordmark__image,html[data-theme="light"] .site-footer .wordmark__image {
+ background:url("assets/jd-portal-brand-dark.png") center/contain no-repeat;filter:none;aspect-ratio:612/488;
+}
+html[data-theme="light"] .primary-nav>a:not(.nav-cta),html[data-theme="light"] .primary-nav a[aria-current=page]:not(.nav-cta){color:#311522}
+html[data-theme="light"] .jd-nav-indicator {background:rgb(106 41 66 / 10%);border-color:rgb(106 41 66 / 10%)}
+html[data-theme="light"] .nav-cta,html[data-theme="light"] .menu-toggle {background:#6a2942;color:#f8f2f4;border-color:#6a294255}
+html[data-theme="light"] .nav-cta:hover,html[data-theme="light"] .menu-toggle:hover{background:#311522;color:#f8f2f4}
+html[data-theme="light"] .theme-toggle {background:#6a29420b;border-color:#6a294235;color:#6a2942}
+html[data-theme="light"] .theme-toggle:hover {background:#6a29421b}
+html[data-theme="light"] .section-dark:not(.hero) {background:#f2e5ea;color:#311522}
+html[data-theme="light"] .section-dark:not(.hero) :is(h1,h2,h3,p,li,span,figcaption) {color:#311522}
+html[data-theme="light"] .section-dark:not(.hero) .eyebrow {color:#6a2942}
+html[data-theme="light"] .section-dark:not(.hero) :is(h1,h2) em {color:#6a2942}
+html[data-theme="light"] .section-dark:not(.hero) .text-link--light,
+html[data-theme="light"] .section-dark:not(.hero) .industry-card__link {color:#f8f2f4;background:#6a2942}
+html[data-theme="light"] .section-dark:not(.hero) .text-link--light span {color:#f8f2f4}
+html[data-theme="light"] .service-item{background:#f8f2f4;box-shadow:0 3px 12px #3115220a}
+html[data-theme="light"] .service-item[open]{background:#fff}
+html[data-theme="light"] .service-item__icon{background:#6a2942;color:#f8f2f4}
+html[data-theme="light"] .site-footer a,html[data-theme="light"] .site-footer p,html[data-theme="light"] .site-footer .footer-bottom {color:#311522}
+html[data-theme="light"] .site-footer .social-icon,html[data-theme="light"] .site-footer .contact-icon {stroke:#6a2942}
+html[data-theme="light"] .site-footer .media-admin-link{color:#6a2942!important}
+html[data-theme="light"] .hero {color:#f8f2f4}
+html[data-theme="light"] .hero :is(h1,p) {color:#f8f2f4}
+html[data-theme="light"] .hero h1 em{color:#c9a0a9}
+html[data-theme="light"] .hero .hero__actions .button--light {color:#311522}
+@media(max-width:780px){html[data-theme="light"] .primary-nav {background:rgb(248 242 244 / 97%);border-color:#6a294226;color:#311522}html[data-theme="light"] .primary-nav>a[aria-current=page]:not(.nav-cta){background:#6a294214}}
+/* Same optional palette on the private sign-in surface and public entry modal. */
+html[data-theme="light"] .partner-login-page{background:#f8f2f4;color:#311522}
+html[data-theme="light"] .partner-login-page:has(#login-panel:not([hidden])){background:#f8f2f4;color:#311522}
+html[data-theme="light"] .partner-login-page:has(#login-panel:not([hidden]))::before {
+ background:radial-gradient(ellipse at 22% 18%,#c9a0a94c,transparent 42%),radial-gradient(ellipse at 83% 76%,#d9b1be62,transparent 40%),linear-gradient(135deg,#faf6f7,#f1e3e9 50%,#f8f2f4);
+}
+html[data-theme="light"] .partner-login-page:has(#login-panel:not([hidden])) .brand {color:#6a2942;background:#fff5;border-color:#6a294226}
+html[data-theme="light"] .partner-login-page .login.panel {
+ background:linear-gradient(145deg,#ffffffb8,#f8f2f486 45%,#e5cbd780);border-color:#fff;box-shadow:0 22px 75px #6a29421e,0 1px 0 #fff9 inset
+}
+html[data-theme="light"] .partner-login-page .login-icon img,html[data-theme="light"] .partner-entry__icon img {content:url("assets/jd-portal-brand-dark.png")}
+html[data-theme="light"] .partner-login-page .login h1 {color:#311522}
+html[data-theme="light"] .partner-login-page .login #login-description,
+html[data-theme="light"] .partner-login-page .login .field,
+html[data-theme="light"] .partner-login-page .login .muted {color:#6a2942}
+html[data-theme="light"] .partner-login-page .login .field input {color:#311522;background:#fffc;border-color:#c9a0a9;color-scheme:light}
+html[data-theme="light"] .partner-login-page .login .field input:focus {background:#fff;border-color:#6a2942;box-shadow:0 0 0 3px #6a294216;caret-color:#6a2942}
+html[data-theme="light"] .partner-login-page .login .submit {color:#f8f2f4;background:linear-gradient(115deg,#6a2942,#8c5068);border-color:#6a2942}
+html[data-theme="light"] .partner-login-page .login .login-switch {color:#6a2942;background:#fff3;border-color:#c9a0a9}
+html[data-theme="light"] .partner-login-page .login .login-switch:hover {background:#c9a0a92f;color:#311522}
+html[data-theme="light"] .partner-login-page .login .status:not(:empty){color:#311522;background:#fff7}
+html[data-theme="light"] .partner-login-page .login .status[data-error=true]{color:#811f3a;border-left-color:#a94360}
+html[data-theme="light"] .partner-login-page .login .status[data-success=true]{color:#355a3b;border-left-color:#6e9b79}
+html[data-theme="light"] .partner-login-page .auth-success {background:radial-gradient(ellipse at 50% 44%,#c9a0a955,transparent 47%),#f8f2f4f2}
+html[data-theme="light"] .partner-login-page .auth-success p {color:#6a2942}
+html[data-theme="light"] .auth-success__track {stroke:#6a294228}
+html[data-theme="light"] .auth-success__ring {stroke:#6a2942}
+html[data-theme="light"] .auth-success__tick {stroke:#311522}
+html[data-theme="light"] dialog.partner-entry {color:#311522;background:linear-gradient(140deg,#f8f2f4f8,#f0dfe7f5);border-color:#fff;}
+html[data-theme="light"] .partner-entry h2,html[data-theme="light"] .partner-entry__description,html[data-theme="light"] .partner-entry__availability,html[data-theme="light"] .partner-entry__note {color:#311522}
+html[data-theme="light"] .partner-entry__availability {background:#fff8;border-color:#c9a0a94f}
+html[data-theme="light"] .partner-entry__action{color:#f8f2f4!important;background:#6a2942}
+html[data-theme="light"] .partner-entry__action:hover{color:#fff!important;background:#311522!important}
+html[data-theme="light"] .partner-entry__close{color:#6a2942;background:#6a29420c}
+html[data-theme="light"] :is(button,a,input):focus-visible {outline-color:#6a2942}
+/* Explicit stacking prevents the previous theme from blending into the reveal. */
+::view-transition-old(root),::view-transition-new(root){animation:none;mix-blend-mode:normal;}
+::view-transition-old(root){z-index:1}
+::view-transition-new(root){z-index:2}
+@media(prefers-reduced-motion:reduce){.theme-toggle,.theme-toggle svg{transition:none!important}}
+
+html[data-theme="light"] .section-dark:not(.hero) .service-item__icon,html[data-theme="light"] .section-dark:not(.hero) .industry-card__link span{color:#f8f2f4;}
+html[data-theme="light"] .password-visibility {color:#6a2942;}
+html[data-theme="light"] .password-visibility:hover{background:#6a294212;color:#311522;}
+html[data-theme="light"] .partner-login-page .login #password-feedback{color:#694954;}
+html[data-theme="light"] .partner-login-page .login .password-requirement.is-met #password-feedback{color:#355a3b;}
+html[data-theme="light"] .password-requirement.is-met .password-requirement__meter span{background:#538464;}
+html[data-theme="light"] .password-requirement__meter{background:#6a294221;}
+html[data-theme="light"] .partner-login-page .login .muted:first-of-type:not(.status){color:#6a2942;}
+@media(hover:hover) and (pointer:fine){
+ .theme-toggle.jd-magnetic,.partner-login-page .login .jd-magnetic{
+ translate:var(--jd-mag-x,0px) var(--jd-mag-y,0px);
+ transition:translate .24s cubic-bezier(.22,.8,.2,1),transform .25s,background .2s,color .2s,box-shadow .25s,filter .25s;
+ }
+}
+@media(prefers-reduced-motion:reduce){.jd-magnetic{translate:none!important;transition:none!important}}

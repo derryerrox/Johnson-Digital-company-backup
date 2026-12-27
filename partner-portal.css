@@ -130,3 +130,22 @@ dialog.partner-entry{overflow-x:hidden;overflow-y:auto;scrollbar-width:thin;scro
 /* Do not leave typed credentials visible behind confirmation artwork. */
 .partner-login-page .login.is-confirming > :not(.auth-success){visibility:hidden;}
 .partner-login-page .brand.auth-back{width:44px;height:44px;min-width:44px;}
+/* Password visibility stays local to the form and never changes credentials. */
+.password-input-wrap{position:relative;display:block;}
+.partner-login-page .login .password-input-wrap input{width:100%;padding-right:3rem;}
+.password-visibility{position:absolute;right:.35rem;top:50%;transform:translateY(-50%);height:40px;width:40px;display:grid;place-items:center;border:0;border-radius:50%;background:transparent;color:#c9a0a9;cursor:pointer;padding:0;transition:background .2s,color .2s;}
+.password-visibility:hover{background:#c9a0a91c;color:#f8f2f4;}
+.password-visibility svg{width:21px;height:21px;}
+.password-eye-slash{stroke-dasharray:1;stroke-dashoffset:1;opacity:0;transition:stroke-dashoffset .26s,opacity .26s;}
+.password-visibility[aria-pressed=true] .password-eye-slash{stroke-dashoffset:0;opacity:1;}
+.password-eye-pupil{transform-origin:50% 50%;transition:transform .3s;}
+.password-visibility[aria-pressed=true] .password-eye-pupil{transform:scale(.78);}
+.password-visibility:focus-visible{outline:2px solid #c9a0a9;outline-offset:1px;}
+.password-requirement{padding:.3rem .15rem 0;display:grid;gap:.45rem;}
+.password-requirement__meter{height:4px;overflow:hidden;border-radius:99px;background:#c9a0a924;}
+.password-requirement__meter span{display:block;height:100%;width:var(--password-progress,0%);border-radius:inherit;background:#c9a0a9;transition:width .24s ease,background .2s;}
+.partner-login-page .login #password-feedback{margin:0;color:#d3b8c6;font-size:.73rem;font-weight:400;line-height:1.45;}
+.password-requirement.is-met .password-requirement__meter span{background:#a9d7b7;}
+.partner-login-page .login .password-requirement.is-met #password-feedback{color:#d9eddb;}
+.partner-login-page .login .password-requirement.is-met #password-feedback::before{content:"✓ ";font-weight:700;}
+@media(prefers-reduced-motion:reduce){.password-visibility *,.password-requirement__meter span{transition:none!important}}

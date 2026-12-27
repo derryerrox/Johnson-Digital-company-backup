@@ -13,7 +13,7 @@
   const dialog = document.createElement("dialog");
   dialog.className = "partner-entry";
   dialog.setAttribute("aria-labelledby", "partner-entry-title");
-  dialog.innerHTML = '<div class="partner-entry__halo" aria-hidden="true"></div><button type="button" class="partner-entry__close" aria-label="Close">×</button><div class="partner-entry__icon"><img src="assets/jd-portal-brand.png" alt="Johnson Digital"></div><h2 id="partner-entry-title">Partner Portal</h2><p class="partner-entry__description">A private space for authorised partners and the founder.</p><p class="partner-entry__availability" role="status"></p><a class="partner-entry__action" hidden>Open secure sign-in <span aria-hidden="true">→</span></a><p class="partner-entry__note">New partners request access through their verified account. Only the founder approves access.</p>';
+  dialog.innerHTML = '<div class="partner-entry__halo" aria-hidden="true"></div><button type="button" class="partner-entry__close" aria-label="Close">×</button><div class="partner-entry__icon"><img src="assets/jd-portal-brand.png" alt="Johnson Digital"></div><h2 id="partner-entry-title">Partner Portal</h2><p class="partner-entry__description">A private space for authorised partners and the founder.</p><p class="partner-entry__availability" role="status"></p><a class="partner-entry__action" hidden>Open secure sign-in</a><p class="partner-entry__note">New partners request access through their verified account. Only the founder approves access.</p>';
   document.body.append(dialog);
   const action = dialog.querySelector(".partner-entry__action");
   const status = dialog.querySelector(".partner-entry__availability");
