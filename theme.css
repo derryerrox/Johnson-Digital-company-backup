@@ -219,3 +219,7 @@ html[data-theme="light"] .partner-login-page :is(.login .submit,.login .login-sw
 html[data-theme="light"] :is(.site-header,.partner-login-page .top) .theme-toggle:hover,html[data-theme="light"] .partner-login-page :is(.brand.auth-back,.login .login-switch):hover{color:#6a2942;}
 .site-header .theme-toggle:hover{color:#f8f2f4;}
 html[data-theme="light"] .site-header .theme-toggle:hover{color:#6a2942;}
+
+/* Hide native scrollbar chrome, preserving normal scrolling and focus. */
+html,body,*{scrollbar-width:none!important;-ms-overflow-style:none;}
+*::-webkit-scrollbar,html::-webkit-scrollbar,body::-webkit-scrollbar{display:none!important;width:0!important;height:0!important;}
