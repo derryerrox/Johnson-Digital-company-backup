@@ -35,6 +35,24 @@
     <script src="script.js" defer></script>
     <script src="motion.js" defer></script>
     <link rel="stylesheet" href="theme.css">
+    <style>
+      .insight-article{max-width:1040px;margin:0 auto;scroll-margin-top:8rem;padding-top:clamp(3rem,7vw,6rem);}
+      .insight-article .article-heading{max-width:760px;margin:0 auto 2rem}
+      .insight-article .article-heading h2{font-family:var(--serif);font-weight:500;font-size:clamp(2rem,4.5vw,3.7rem);line-height:1.13;margin:1rem 0}
+      .insight-article .article-lead{font-size:clamp(1.05rem,1.8vw,1.35rem);line-height:1.65;max-width:64ch}
+      .insight-article .article-cover{margin:0 0 2.5rem;overflow:hidden;border-radius:2rem;background:#311522}
+      .insight-article .article-cover img{width:100%;height:clamp(210px,38vw,390px);object-fit:cover;display:block;filter:saturate(.8)}
+      .insight-article .article-body{max-width:760px;margin:0 auto;font-size:1.02rem;line-height:1.8}
+      .insight-article .article-body h3{font-family:var(--serif);font-size:clamp(1.4rem,2.6vw,2rem);font-weight:500;line-height:1.25;margin:2rem 0 .7rem}
+      .insight-article .article-body p{margin:0 0 1.2rem}
+      .insight-article .article-journey{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.8rem;margin:2.2rem 0;padding:1rem;border-radius:2rem;background:radial-gradient(ellipse at 15% 10%,#9a4f704d,transparent 70%),#311522;color:#f8f2f4}
+      .insight-article .article-step{background:linear-gradient(160deg,#f8f2f42c,#f8f2f409);border-radius:1.25rem;padding:1.1rem;box-shadow:0 9px 24px #17171720}
+      .insight-article .article-step strong{display:block;font-family:var(--serif);font-size:1.15rem;font-weight:500;color:#f8f2f4}
+      .insight-article .article-step small{display:block;color:#e2c4ce;line-height:1.5;margin-top:.5rem;font-size:.8rem}
+      .insight-article .article-cta{margin:2.5rem 0 0;padding:clamp(1.2rem,4vw,2.2rem);border-radius:2rem;background:linear-gradient(135deg,#c9a0a947,#c9a0a91a)}
+      .insight-article .article-cta h3{margin-top:0}
+      @media(max-width:650px){.insight-article{scroll-margin-top:6rem}.insight-article .article-journey{grid-template-columns:repeat(2,minmax(0,1fr))}.insight-article .article-step{padding:.85rem}.insight-article .article-cover{border-radius:1.5rem}}
+    </style>
 </head>
   <body id="top">
     <a class="skip-link" href="#main">Skip to content</a>
@@ -74,10 +92,40 @@
           <p class="section-heading__aside" data-text-key="insights-02">A place for practical thinking on digital marketing, content, brand and the tools changing how we work.</p>
         </div>
         <div class="insights-grid">
-          <article class="insight-card reveal"><p class="eyebrow">Social media · Coming soon</p><h3 data-text-key="insights-03">Beyond the scroll: building a social presence with purpose</h3><p data-text-key="insights-04">Good social starts with knowing who you're speaking to, and why they should care.</p><span class="insight-card__foot">An upcoming Johnson Digital note</span></article>
+          <article class="insight-card reveal"><p class="eyebrow">Social media</p><h3 data-text-key="insights-03">Beyond the scroll: building a social presence with purpose</h3><p data-text-key="insights-04">A practical guide to turning attention into enquiries, bookings and sales.</p><div class="insight-card__foot"><a class="button button--dark" href="#beyond-the-scroll">Read article</a></div></article>
           <article class="insight-card reveal"><p class="eyebrow">Branding · Coming soon</p><h3 data-text-key="insights-05">Consistency isn't sameness: finding your brand's voice</h3><p data-text-key="insights-06">A practical look at showing up with clarity without losing what makes you distinct.</p><span class="insight-card__foot">An upcoming Johnson Digital note</span></article>
           <article class="insight-card reveal"><p class="eyebrow">Technology · Coming soon</p><h3 data-text-key="insights-07">Useful AI: making room for the work that matters</h3><p data-text-key="insights-08">Where thoughtful automation can help teams spend more time on people and ideas.</p><span class="insight-card__foot">An upcoming Johnson Digital note</span></article>
         </div>
+        <article class="insight-article" id="beyond-the-scroll" aria-labelledby="beyond-title">
+          <div class="article-heading">
+            <p class="eyebrow">Social media · Johnson Digital Insights</p>
+            <h2 id="beyond-title">Beyond the scroll: building a social presence with purpose</h2>
+            <p class="article-lead">A beautiful feed can make someone stop scrolling. A thoughtful strategy gives them a reason to take the next step.</p>
+          </div>
+          <figure class="article-cover"><img src="https://images.unsplash.com/photo-1524758631624-e2822e304c36?auto=format&amp;fit=crop&amp;w=1200&amp;q=85" alt="A modern creative workspace with natural light and desks" width="1200" height="450" loading="lazy" decoding="async"></figure>
+          <div class="article-body">
+            <p>There is no shortage of content online. For a business, the challenge is not simply to post more often. It is to be remembered by the right people, earn their trust and make it easy for them to become customers.</p>
+            <h3>Start with the business goal</h3>
+            <p>Before planning a Reel or designing a graphic, decide what the content should achieve. A café might want more weekday visits. A beauty studio might want more treatment bookings. A retailer might want more product enquiries. Each objective calls for different content and a different way of measuring success.</p>
+            <div class="article-journey" role="group" aria-label="The customer journey from awareness to sale">
+              <div class="article-step"><strong>Attention</strong><small>Show something worth discovering.</small></div>
+              <div class="article-step"><strong>Interest</strong><small>Give people a reason to care.</small></div>
+              <div class="article-step"><strong>Enquiry</strong><small>Make the next step simple.</small></div>
+              <div class="article-step"><strong>Sale</strong><small>Follow up and measure the result.</small></div>
+            </div>
+            <h3>Create content that earns trust</h3>
+            <p>Show what customers can expect before they visit. Let them see the experience, the quality of the product and the care behind the service. A café could show coffee being prepared, the atmosphere at lunch and a genuine answer to a question customers frequently ask. These ideas serve different purposes, but each helps people make a decision.</p>
+            <h3>Make it easy to act</h3>
+            <p>Every promotional post should have a clear next step: visit the branch, send a message, book an appointment or explore the menu. Keep contact information current, make sure the team can respond, and avoid sending people through unnecessary steps. Great content loses its value if a potential customer cannot reach the business.</p>
+            <h3>Measure what matters</h3>
+            <p>Reach and engagement show whether content is attracting attention. Enquiries, confirmed bookings and completed purchases show whether that attention is helping the business. Track these separately. Review which posts led to meaningful conversations and ask customers how they discovered you. Use verified outcomes to improve the next campaign rather than relying on views alone.</p>
+            <div class="article-cta">
+              <h3>Build a presence with purpose.</h3>
+              <p>Johnson Digital helps businesses plan content, create meaningful visuals and develop digital strategies around their goals.</p>
+              <a class="button button--dark" href="contact.html">Let's talk</a>
+            </div>
+          </div>
+        </article>
       </section>
 
       <section class="jd-extra-note" data-text-key="insights-extra" hidden></section>
