@@ -54,6 +54,24 @@
       .insight-article .article-return{display:inline-block;margin:1.4rem 0 0;font-size:.9rem;color:inherit;text-decoration:underline;text-underline-offset:.24em}
       #insights{scroll-margin-top:7rem}
       @media(max-width:650px){.insight-article{scroll-margin-top:6rem}.insight-article .article-journey{grid-template-columns:repeat(2,minmax(0,1fr))}.insight-article .article-step{padding:.85rem}.insight-article .article-cover{border-radius:1.5rem}}
+      html.insights-interactive #insight-articles{display:none}
+      .insight-reader{position:fixed;inset:0;margin:auto;width:min(94vw,1020px);max-width:none;height:min(89dvh,850px);max-height:none;padding:0;overflow:hidden;border:0;border-radius:clamp(1.6rem,4vw,2.7rem);background:radial-gradient(ellipse at 8% 0%,#6a294255,transparent 55%),linear-gradient(155deg,#2a1823f7,#151014fc);color:#f8f2f4;box-shadow:0 26px 100px #08040788;backdrop-filter:blur(28px) saturate(1.22);-webkit-backdrop-filter:blur(28px) saturate(1.22)}
+      .insight-reader[open]{display:flex;flex-direction:column}
+      .insight-reader::backdrop{background:#130a13a3;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+      .insight-reader__bar{display:flex;justify-content:space-between;align-items:center;gap:1rem;flex:none;padding:1rem clamp(1rem,4vw,2.2rem);background:linear-gradient(154deg,#ffffff13,#ffffff02);box-shadow:0 14px 28px #110b101b}
+      .insight-reader__brand{font-size:.8rem;font-weight:600;letter-spacing:.02em;color:#e2c4ce}
+      .insight-reader .insight-reader__close{min-height:2.65rem;padding:.45rem 1rem;gap:.4rem;white-space:nowrap;border:0;border-radius:999px;background:linear-gradient(155deg,#f8f2f431,#f8f2f40c);color:#f8f2f4;box-shadow:0 8px 20px #0c070d38;cursor:pointer}
+      .insight-reader__content{overflow-y:auto;overflow-x:hidden;flex:1;min-height:0;overscroll-behavior:contain;scrollbar-width:none;padding:clamp(1.3rem,4.5vw,3.3rem)}
+      .insight-reader__content::-webkit-scrollbar{display:none}
+      .insight-reader .insight-article{padding-top:0;margin:0 auto;color:inherit}
+      .insight-reader .insight-article :is(h2,h3,p){color:inherit}
+      .insight-reader .insight-article .eyebrow{color:#d6a8b8}
+      .insight-reader .insight-article .article-return{cursor:pointer}
+      html[data-theme="light"] .insight-reader{background:radial-gradient(ellipse at 8% 0%,#c9a0a958,transparent 55%),linear-gradient(150deg,#fffafcf7,#f1e4ebfc);color:#311522;box-shadow:0 24px 85px #31152255}
+      html[data-theme="light"] .insight-reader__brand,html[data-theme="light"] .insight-reader .insight-article .eyebrow{color:#6a2942}
+      html[data-theme="light"] .insight-reader .insight-reader__close{background:linear-gradient(155deg,#fffdfde6,#dcbac655);color:#311522;box-shadow:0 8px 20px #31152210}
+      @media(max-width:650px){.insight-reader{width:calc(100vw - 20px);height:calc(100dvh - 20px);border-radius:1.5rem}.insight-reader__bar{padding:.75rem 1rem}.insight-reader__content{padding:1.2rem}.insight-reader .insight-article .article-heading h2{font-size:2rem}.insight-reader__brand{font-size:.72rem}}
+      @media(prefers-reduced-motion:reduce){.insight-reader,.insight-reader::backdrop{animation:none!important;transition:none!important}}
     </style>
 </head>
   <body id="top">
@@ -90,7 +108,7 @@
     <main id="main">
       <section class="insights section-ivory section-pad" id="insights">
         <div class="section-heading reveal">
-          <div><p class="eyebrow">A little perspective</p><h1 data-text-key="insights-01">Ideas for what<br>comes <em>next.</em></h1></div>
+          <div><p class="eyebrow">A little perspective</p><h1 data-text-key="insights-01">Insights</h1></div>
           <p class="section-heading__aside" data-text-key="insights-02">A place for practical thinking on digital marketing, content, brand and the tools changing how we work.</p>
         </div>
         <div class="insights-grid">
@@ -98,6 +116,7 @@
           <article class="insight-card reveal"><p class="eyebrow">Branding</p><h3 data-text-key="insights-05">Consistency isn't sameness: finding your brand's voice</h3><p data-text-key="insights-06">A practical look at showing up with clarity without losing what makes you distinct.</p><div class="insight-card__foot"><a class="button button--dark" href="#brand-voice">Read article</a></div></article>
           <article class="insight-card reveal"><p class="eyebrow">Technology</p><h3 data-text-key="insights-07">Useful AI: making room for the work that matters</h3><p data-text-key="insights-08">Where thoughtful automation can help teams spend more time on people and ideas.</p><div class="insight-card__foot"><a class="button button--dark" href="#useful-ai">Read article</a></div></article>
         </div>
+        <div id="insight-articles">
         <article class="insight-article" id="beyond-the-scroll" aria-labelledby="beyond-title">
           <div class="article-heading">
             <p class="eyebrow">Social media · Johnson Digital Insights</p>
@@ -186,10 +205,18 @@
             <a class="article-return" href="#insights">Back to Insights</a>
           </div>
         </article>
+        </div>
       </section>
 
       <section class="jd-extra-note" data-text-key="insights-extra" hidden></section>
     </main>
+    <dialog id="insight-reader" class="insight-reader" aria-label="Johnson Digital article">
+      <div class="insight-reader__bar">
+        <span class="insight-reader__brand">Johnson Digital Insights</span>
+        <button type="button" class="button button--dark insight-reader__close" aria-label="Close article">Close article</button>
+      </div>
+      <div class="insight-reader__content"></div>
+    </dialog>
 
     <footer class="site-footer section-dark">
       <div class="footer-main">
@@ -205,5 +232,70 @@
       </div>
       <div class="footer-bottom"><span>© <span id="current-year"></span> JOHNSON DIGITAL. All rights reserved.</span><div><a href="privacy.html">Privacy information</a><a href="#top">Back to top</a></div></div>
     </footer>
+  <script>
+    (() => {
+      const dialog = document.getElementById('insight-reader');
+      const source = document.getElementById('insight-articles');
+      const content = dialog && dialog.querySelector('.insight-reader__content');
+      const closeButton = dialog && dialog.querySelector('.insight-reader__close');
+      if (!dialog || !source || !content || !closeButton || typeof dialog.showModal !== 'function') return;
+      const cards = Array.from(document.querySelectorAll('.insights-grid a[href^="#"]')).filter(link => {
+        const article = document.getElementById(link.hash.slice(1));
+        return article && source.contains(article);
+      });
+      if (cards.length !== 3) return;
+      const reduced = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      let active = null, opener = null, oldOverflow = '', closing = false, openAnimation = null;
+      function openArticle(article, trigger) {
+        if (!article || dialog.open || closing) return;
+        active = article; opener = trigger;
+        oldOverflow = document.documentElement.style.overflow;
+        content.append(article);
+        content.scrollTop = 0;
+        dialog.setAttribute('aria-labelledby', article.getAttribute('aria-labelledby'));
+        trigger?.setAttribute('aria-expanded', 'true');
+        document.documentElement.style.overflow = 'hidden';
+        dialog.showModal();
+        closeButton.focus({preventScroll:true});
+        if (!reduced() && typeof dialog.animate === 'function') {
+          openAnimation = dialog.animate([
+            {opacity:0,transform:'perspective(1300px) rotateY(-20deg) scale(.86) translateY(18px)'},
+            {opacity:1,transform:'perspective(1300px) rotateY(3deg) scale(1.015) translateY(-2px)',offset:.76},
+            {opacity:1,transform:'perspective(1300px) rotateY(0deg) scale(1) translateY(0)'}
+          ],{duration:560,easing:'cubic-bezier(.2,.75,.25,1)',fill:'none'});
+        }
+      }
+      function closeArticle() {
+        if (!dialog.open || closing) return;
+        closing = true;
+        if (openAnimation) {openAnimation.cancel();openAnimation=null;}
+        if (!reduced() && typeof dialog.animate === 'function') {
+          const anim=dialog.animate([{opacity:1,transform:'perspective(1300px) rotateY(0deg) scale(1)'},{opacity:0,transform:'perspective(1300px) rotateY(12deg) scale(.9) translateY(12px)'}],{duration:240,easing:'cubic-bezier(.4,0,.8,.4)',fill:'both'});
+          anim.finished.then(()=>{if(dialog.open)dialog.close();anim.cancel();},()=>{if(dialog.open)dialog.close();});
+        } else dialog.close();
+      }
+      dialog.addEventListener('close', () => {
+        if(active){source.append(active); if(location.hash === '#'+active.id) history.replaceState(history.state,'',location.pathname+location.search);}
+        document.documentElement.style.overflow = oldOverflow;
+        if(opener){opener.setAttribute('aria-expanded','false');opener.focus({preventScroll:true});}
+        active=null;opener=null;closing=false;dialog.removeAttribute('aria-labelledby');
+      });
+      closeButton.addEventListener('click', closeArticle);
+      dialog.addEventListener('cancel', e=>{e.preventDefault();closeArticle();});
+      dialog.addEventListener('click', e=>{
+        if(e.target.closest('.article-return')){e.preventDefault();closeArticle();}
+        else if(e.target===dialog){const bounds=dialog.getBoundingClientRect();if(e.clientX<bounds.left||e.clientX>bounds.right||e.clientY<bounds.top||e.clientY>bounds.bottom) closeArticle();}
+      });
+      cards.forEach(link=>{
+        link.setAttribute('aria-haspopup','dialog');
+        link.setAttribute('aria-controls','insight-reader');
+        link.setAttribute('aria-expanded','false');
+        link.addEventListener('click', e=>{if(e.ctrlKey||e.metaKey||e.shiftKey||e.altKey||e.button>0)return;e.preventDefault();openArticle(document.getElementById(link.hash.slice(1)),link);});
+      });
+      document.documentElement.classList.add('insights-interactive');
+      const directLink=cards.find(link=>link.hash===location.hash);
+      if(directLink)openArticle(document.getElementById(directLink.hash.slice(1)),directLink);
+    })();
+  </script>
   </body>
 </html>
