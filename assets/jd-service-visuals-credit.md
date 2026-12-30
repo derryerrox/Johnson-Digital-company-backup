@@ -1,0 +1,1 @@
+Six illustrative marketing service visuals generated for Johnson Digital on 2026-12-30. These are conceptual images, not client work or actual business metrics. Real production equipment photos retain their original Pexels credits in jd-guide-photo-credits.md.
